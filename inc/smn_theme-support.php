@@ -49,6 +49,9 @@ function smn_hybrid_setup() {
 	add_image_size( 'img-header', 640, 480, true );
 	add_image_size( 'img-card', 380, 192, true );
 
+	// Sin el tamaño 2048×2048 del núcleo: es casi igual que «large» (1920×1440) y duplicaba espacio.
+	remove_image_size( '2048x2048' );
+
 	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(
