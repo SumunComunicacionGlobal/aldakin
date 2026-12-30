@@ -1,33 +1,198 @@
-.wp-block-query-pagination {
+// ---------- Paginación (bloque core/query-pagination, Figma 5139-33060) ----------
+// Línea a todo el ancho con una «+» en cada extremo, detrás de un conjunto centrado:
+// flecha anterior · cápsula de números · flecha siguiente, con 32 px entre ellos.
+// Sin clases extra: vale para todas las paginaciones de la web.
+// Las flechas son círculos de 40 px con el icono del theme; el texto del enlace se oculta
+// a la vista pero lo siguen leyendo los lectores de pantalla. Si no hay página anterior o
+// siguiente, WordPress no pinta el enlace: se dibuja el círculo desactivado (primary-30)
+// con un pseudo-elemento de la cápsula de números.
+nav.wp-block-query-pagination {
+	--pag-gap: 32px;
+	--pag-arrow: 40px;
+	--pag-cell: 40px;
+	position: relative;
+	isolation: isolate;
+	flex-wrap: nowrap;
+	justify-content: center;
+	align-items: center;
+	gap: var(--pag-gap);
+	margin-block-start: var(--wp--preset--spacing--70);
 
-    margin-block-start: var(--wp--preset--spacing--70);
-    
-    .wp-block-query-pagination-numbers {
-        display: flex;
-        gap: var(--wp--preset--spacing--10);
+	// Línea y cruces (como el divisor de Figma: cruz de 31 px, 16 px de aire y línea de 1,5 px).
+	&::before {
+		$p: url("./assets/img/divider-plus.svg");
+		$masks:
+			$p 0 center / 31px 31px no-repeat,
+			$p 100% center / 31px 31px no-repeat,
+			linear-gradient(#000, #000) center / calc(100% - 96px) 1.5px no-repeat;
+		content: '';
+		position: absolute;
+		inset: 50% 0 auto;
+		z-index: -1;
+		height: 31px;
+		translate: 0 -50%;
+		background: var(--wp--preset--color--secondary-30);
+		-webkit-mask: $masks;
+		mask: $masks;
+		pointer-events: none;
+	}
 
-        .page-numbers {
-            background-color: var(--wp--preset--color--primary);
-            color: var(--wp--preset--color--neutral-white);
-            text-decoration: none;
-            border-radius: var(--wp--preset--border-radius--rounded);
-            width: var(--wp--preset--spacing--40);
-            height: var(--wp--preset--spacing--40);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+	// Flechas.
+	.wp-block-query-pagination-previous,
+	.wp-block-query-pagination-next {
+		position: relative;
+		display: block;
+		flex: none;
+		width: var(--pag-arrow);
+		height: var(--pag-arrow);
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--wp--preset--border-radius--rounded);
+		background-color: var(--wp--preset--color--primary);
+		color: transparent;
+		font-size: 0;
+		text-decoration: none;
+		transition: background-color .2s ease;
 
-            &.current {
-                background-color: var(--wp--preset--color--secondary);
+		// Icono de 24 px en blanco.
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			margin: auto;
+			width: 24px;
+			height: 24px;
+			background-color: var(--wp--preset--color--white);
+			-webkit-mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+			mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+		}
 
-                &:hover {
-                    background-color: var(--wp--preset--color--secondary);
-                }
-            }
+		> [class*="-arrow"] { display: none; }
 
-            &:hover {
-                background-color: var(--wp--preset--color--primary-100);
-            }
-        }
-    }
+		&:hover { background-color: var(--wp--preset--color--primary-80); }
+
+		&:focus-visible {
+			outline: 2px solid var(--wp--preset--color--primary-50);
+			outline-offset: 2px;
+		}
+	}
+
+	.wp-block-query-pagination-previous {
+		order: -1;
+
+		&::before {
+			-webkit-mask-image: url("./assets/icons-collection/arrow-left.svg");
+			mask-image: url("./assets/icons-collection/arrow-left.svg");
+		}
+	}
+
+	.wp-block-query-pagination-next { order: 1; }
+
+	// Cápsula de números.
+	.wp-block-query-pagination-numbers {
+		position: relative;
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 4px;
+		margin: 0;
+		padding: 4px;
+		border-radius: var(--wp--preset--border-radius--05, 8px);
+		background-color: var(--wp--preset--color--primary-30);
+
+		.page-numbers {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--pag-cell);
+			height: 32px;
+			margin: 0;
+			border-radius: var(--wp--preset--border-radius--025, 4px);
+			color: var(--wp--preset--color--foreground);
+			font-family: var(--wp--preset--font-family--font-main);
+			font-size: 20px;
+			font-weight: 700;
+			line-height: 1.5;
+			text-decoration: none;
+			transition: background-color .2s ease;
+
+			&.current { background-color: var(--wp--preset--color--white); }
+
+			&:is(a):hover { background-color: rgb(255 255 255 / 50%); }
+
+			&:focus-visible {
+				outline: 2px solid var(--wp--preset--color--primary);
+				outline-offset: 1px;
+			}
+		}
+
+		// Flechas desactivadas (sin página anterior o siguiente).
+		&::before,
+		&::after {
+			position: absolute;
+			top: 50%;
+			width: var(--pag-arrow);
+			height: var(--pag-arrow);
+			translate: 0 -50%;
+			border-radius: var(--wp--preset--border-radius--rounded);
+			background:
+				var(--pag-icon) center / 24px 24px no-repeat,
+				var(--wp--preset--color--primary-30);
+		}
+
+		&::before { right: calc(100% + var(--pag-gap)); }
+		&::after { left: calc(100% + var(--pag-gap)); }
+	}
+
+	// Sin enlace, se reserva su hueco para que el conjunto siga centrado.
+	&:not(:has(> .wp-block-query-pagination-previous)) .wp-block-query-pagination-numbers {
+		margin-inline-start: calc(var(--pag-arrow) + var(--pag-gap));
+	}
+
+	&:not(:has(> .wp-block-query-pagination-next)) .wp-block-query-pagination-numbers {
+		margin-inline-end: calc(var(--pag-arrow) + var(--pag-gap));
+	}
+
+	&:not(:has(> .wp-block-query-pagination-previous)) .wp-block-query-pagination-numbers::before {
+		--pag-icon: url("./assets/img/pag-arrow-left.svg");
+		content: '';
+	}
+
+	&:not(:has(> .wp-block-query-pagination-next)) .wp-block-query-pagination-numbers::after {
+		--pag-icon: url("./assets/img/pag-arrow-right.svg");
+		content: '';
+	}
+
+	// Móvil: menos aire y celdas más estrechas; solo quedan la primera, la última,
+	// la actual y sus vecinas. Cada tramo de páginas ocultas se resume en unos puntos
+	// suspensivos (el primer enlace del tramo los pinta), salvo si WordPress ya los pone.
+	@media (max-width: 781px) {
+		--pag-gap: 8px;
+		--pag-cell: 28px;
+
+		$oculta: ".page-numbers:not(:first-child, :last-child, .current, .dots, .current + *):not(:has(+ .current))";
+
+		.wp-block-query-pagination-numbers {
+			#{$oculta} { display: none; }
+
+			:first-child + #{$oculta},
+			.current + * + #{$oculta}:not(:has(~ .dots)) {
+				display: flex;
+				font-size: 0;
+
+				&::after {
+					content: '…';
+					font-size: 20px;
+				}
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wp-block-query-pagination-previous,
+		.wp-block-query-pagination-next,
+		.page-numbers {
+			transition: none;
+		}
+	}
 }

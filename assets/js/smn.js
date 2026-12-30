@@ -1,11 +1,49 @@
-// Añade clase a body cuando se hace scroll
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 180) {
-        document.body.classList.add("scrolled");
-    } else {
-        document.body.classList.remove("scrolled");
+// Añade clase a body cuando se hace scroll (cabecera fija con fondo).
+(function () {
+    function smnScrolled() {
+        document.body.classList.toggle("scrolled", window.scrollY > 10);
     }
+    window.addEventListener("scroll", smnScrolled, { passive: true });
+    document.addEventListener("DOMContentLoaded", smnScrolled);
+    window.addEventListener("load", smnScrolled);
+})();
+
+(function () {
+    function smnAvatarFallback(image) {
+        if (!image.matches("img[data-avatar-fallback]")) return;
+        const fallback = image.dataset.avatarFallback;
+        delete image.dataset.avatarFallback;
+        image.removeAttribute("srcset");
+        image.src = fallback;
+    }
+
+    document.addEventListener("error", function (event) {
+        if (event.target instanceof HTMLImageElement) smnAvatarFallback(event.target);
+    }, true);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("img[data-avatar-fallback]").forEach((image) => {
+            if (image.complete && image.naturalWidth === 0) smnAvatarFallback(image);
+        });
+    });
+})();
+
+document.addEventListener("DOMContentLoaded", function () {
+    if (!window.CSS || !CSS.registerProperty ||
+        !CSS.supports("animation-timeline: view()") ||
+        !CSS.supports("animation-range: entry 100% cover 80%") ||
+        !CSS.supports("background-clip: text") ||
+        !CSS.supports("-webkit-text-fill-color: transparent")) return;
+
+    document.querySelectorAll("p.scroll--reveal-text").forEach((paragraph) => {
+        const content = document.createElement("span");
+        content.className = "reveal-text-content";
+        while (paragraph.firstChild) content.appendChild(paragraph.firstChild);
+        paragraph.appendChild(content);
+        paragraph.classList.add("is-reveal-ready");
+    });
 });
+
 // Añade botones de scroll a la izquierda y derecha
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll(".is-style-group-horizontal-scroll-btns").forEach((content) => {
@@ -93,17 +131,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
   
   });
 
-//Rank Math FAQ Dropdown
-document.addEventListener('DOMContentLoaded', (event) => {
-    const faqs = document.querySelectorAll('.rank-math-list-item');
-    faqs.forEach(faq => {
-        const question = faq.querySelector('.rank-math-question');
-        question.addEventListener('click', () => {
-            faq.classList.toggle('active');
-        });
-    });
-});
-
 // Navegación suave para enlaces a anclas
 // Navegación suave para enlaces a anclas con offset para barra fija
 document.addEventListener('DOMContentLoaded', (event) => {
@@ -130,9 +157,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
 });
 
 
-// Reproducir automáticamente los vídeos con etiqueta <video> al hacer scroll
+// Reproducir automáticamente los vídeos con atributo muted al hacer scroll
 document.addEventListener('DOMContentLoaded', (event) => {
-    const videos = document.querySelectorAll('video');
+    const videos = document.querySelectorAll('video[muted]');
     const observerOptions = {
         root: null,
         rootMargin: '0px',
@@ -154,16 +181,20 @@ document.addEventListener('DOMContentLoaded', (event) => {
     });
 });
 
-// Abre todos los links externos en pestaña nueva
+// Abre los links externos y los PDF en pestaña nueva
 document.addEventListener('DOMContentLoaded', (event) => {
-    const links = document.querySelectorAll('a[href^="http"]');
+    const links = document.querySelectorAll('a[href]');
     links.forEach(link => {
-        if (link.hostname !== window.location.hostname) {
+        const url = new URL(link.href, window.location.href);
+        const isPdf = url.pathname.toLowerCase().endsWith('.pdf');
+        const isExternal = /^https?:$/.test(url.protocol) && url.hostname !== window.location.hostname;
+        if (isPdf || isExternal) {
             link.setAttribute('target', '_blank');
             link.setAttribute('rel', 'noopener noreferrer');
         }
     });
 });
+
 // Mostrar .contenido-pagina-wrapper al marcar el checkbox de aceptación de Contact Form 7
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.wpcf7-acceptance input').forEach(function(checkbox) {
@@ -181,3 +212,69 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+/**
+ * Marquee de los grupos .infinite-scroll: los elementos se escriben una vez en
+ * el editor; aquí se agrupan en una tanda y se clona las veces necesarias para
+ * cubrir el ancho (las copias, ocultas a lectores de pantalla). La animación es
+ * la de _marquee.scss, con la duración ajustada al ancho para que la velocidad
+ * sea siempre la misma. Con movimiento reducido no se clona ni se anima.
+ */
+(function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function build(group) {
+        var set = group.querySelector(':scope > .infinite-scroll__set');
+        if (!set) {
+            set = document.createElement('div');
+            set.className = 'infinite-scroll__set';
+            while (group.firstChild) set.appendChild(group.firstChild);
+            group.appendChild(set);
+        }
+        group.querySelectorAll(':scope > .infinite-scroll__clone').forEach(function (c) { c.remove(); });
+
+        if (reduce.matches) {
+            group.classList.remove('is-marquee-ready');
+            return;
+        }
+
+        // El hueco entre tandas tiene que ser el mismo que entre elementos.
+        group.style.removeProperty('--marquee-gap');
+        var gap = parseFloat(getComputedStyle(group).columnGap) || 0;
+        group.style.setProperty('--marquee-gap', gap + 'px');
+        group.classList.add('is-marquee-ready');
+
+        var setW = set.getBoundingClientRect().width;
+        if (!setW) return;
+        var copies = Math.ceil(group.clientWidth / (setW + gap)) + 1;
+        for (var i = 0; i < copies; i++) {
+            var clone = set.cloneNode(true);
+            clone.classList.add('infinite-scroll__clone');
+            clone.setAttribute('aria-hidden', 'true');
+            clone.inert = true;
+            group.appendChild(clone);
+        }
+        var speed = parseFloat(getComputedStyle(group).getPropertyValue('--marquee-speed')) || 40;
+        group.style.setProperty('--marquee-duration', ((setW + gap) / speed).toFixed(2) + 's');
+    }
+
+    function buildAll() {
+        document.querySelectorAll('.infinite-scroll').forEach(build);
+    }
+
+    function init() {
+        if (!document.querySelector('.infinite-scroll')) return;
+        buildAll();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildAll);
+        var lastW = window.innerWidth, t;
+        window.addEventListener('resize', function () {
+            if (window.innerWidth === lastW) return;
+            lastW = window.innerWidth;
+            clearTimeout(t);
+            t = setTimeout(buildAll, 200);
+        });
+        if (reduce.addEventListener) reduce.addEventListener('change', buildAll);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();

@@ -1,21 +1,4 @@
-/*!
-Theme Name: Smn FSE
-Theme URI: https://sumun.net
-Author: Sumun.net
-Author URI: https://sumun.net
-Description: Smn FSE Theme
-Version: 0.0.0
-Tested up to: 8.2
-Requires PHP: 7.4
-License: GNU General Public License v2 or later
-License URI: LICENSE
-Text Domain: smn
-Tags: hybrid, sass, 
-
-This theme, like WordPress, is licensed under the GPL.
-Use it to make something cool, have fun, and share what you've learned.
-
-*/
+@use "theme-header";
 
 /*--------------------------------------------------------------
 # Normalize
@@ -42,14 +25,19 @@ Use it to make something cool, have fun, and share what you've learned.
 /*--------------------------------------------------------------
 # Components
 --------------------------------------------------------------*/
+@use "components/accordion";
 @use "components/buttons";
+@use "components/button-icons";
+@use "components/header";
+@use "components/sections";
 @use "components/images";
 @use "components/breadcrumbs";
 @use "components/cards";
 @use "components/carousel";
 @use "components/cover";
 @use "components/details";
-@use "components/faqs";
+@use "components/embed";
+@use "components/file";
 @use "components/group";
 @use "components/lists";
 @use "components/marquee";
@@ -59,6 +47,9 @@ Use it to make something cool, have fun, and share what you've learned.
 @use "components/query";
 @use "components/quote";
 @use "components/search";
+@use "components/separator";
+@use "components/table";
+@use "components/tabs";
 @use "components/timeline";
 @use "components/mockup-web";
 @use "components/testimonios";
@@ -71,6 +62,11 @@ Use it to make something cool, have fun, and share what you've learned.
 @use "patterns/homepage";
 @use "patterns/blog";
 @use "patterns/footer";
+@use "patterns/secciones";
+@use "patterns/plantillas";
+@use "patterns/home";
+@use "patterns/paginas";
+@use "patterns/proyecto";
 
 /*--------------------------------------------------------------
 # Plugins

@@ -1,2 +1,24 @@
 @use '../abstracts/mixins' as *;
 
+.sumun-anchors {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	padding: 16px var(--wp--style--root--padding-left, 1rem) !important;
+	margin: 0 !important;
+}
+
+.wp-block-navigation .sumun-nav-cta > a {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--neutral-white) !important;
+	padding: 8px 16px;
+	border-radius: var(--sumun-radius);
+}
+
+@media ($below-tablet) {
+    .menu-movil-apilado {
+        flex-direction: column;
+        gap: var(--wp--custom--layout--gap-small);
+        align-items: flex-start;
+    }
+}

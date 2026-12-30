@@ -14,21 +14,20 @@ input[type="datetime"],
 input[type="datetime-local"],
 input[type="color"],
 textarea {
-	border-radius: 0;
-	border: 0;
+	border-radius: var(--wp--preset--border-radius--05);
+	border: 1px solid var(--wp--preset--color--secondary-40);
 	background-color: transparent;
 	line-height: 1;
-	padding: 12px var(--wp--preset--spacing--10);
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--05);
 	width: 100%;
-	max-height: 3rem;
-	border-bottom: 1px solid;
+	color: inherit;
 
 	&:focus {
 		//outline-color: var(--wp--preset--color--primary);
 	}
 
 	&::placeholder {
-		color: var(--wp--preset--color--text-medium);
+		color: var(--wp--preset--color--secondary-40);
 		opacity: 1; /* Firefox */
 		font-size: var(--wp--preset--font-size--small);
 	}
@@ -37,38 +36,47 @@ textarea {
 		color: inherit;
 	}
 
+	.has-white-color & {
+		color: var(--wp--preset--color--white);
+	}
+
 }
 
 select {
 	// border-radius: 4px;
-	border: 2px solid;
-	padding: 7px var(--wp--preset--spacing--10);
+	color: inherit;
+	border: 1px solid var(--wp--preset--color--secondary-40);
+	border-radius: var(--wp--preset--border-radius--05);
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--05);
 	background-color: transparent;
-	border-top-color: transparent;
-	border-left-color: transparent;
-	border-right-color: transparent;
+	display: block;
+	width: 100%;
+
+	.has-white-color & {
+		color: var(--wp--preset--color--white);
+	}
 }
 
 textarea {
 	width: 100%;
 }
 
-button[type="submit"], input[type="submit"] {
-	background-color: var(--wp--preset--color--secondary);
-	border-color: var(--wp--preset--color--secondary);
-	border-radius: var(--wp--preset--border-radius--05);
+button[type="submit"], 
+input[type="submit"] {
+	background-color: var(--wp--preset--color--primary);
+	border: 1px solid var(--wp--preset--color--primary);
+	border-radius: var(--wp--preset--border-radius--rounded);
 	padding: calc(0.667em + 2px) calc(1.333em + 2px);
-	color: var(--wp--preset--color--black);
-	font-weight: bold;
+	color: var(--wp--preset--color--neutral-white);
 	display: block;
 	width: 100%;
 
 	&:disabled {
-		opacity: 0.5;
+		opacity: 0.35;
 		cursor: not-allowed;
 	}
 
-	&:after {
+	&:not(.wp-block-search__button):after {
 		content: '';
 		display: inline-block;
 		width: 24px;
@@ -84,9 +92,15 @@ button[type="submit"], input[type="submit"] {
 
 .is-light {
 
-	button[type="submit"], input[type="submit"] {
+	button[type="submit"], 
+	input[type="submit"] {
 		background-color: var(--wp--preset--color--neutral-100);
 		border-color: var(--wp--preset--color--neutral-100);
-		color: var(--wp--preset--color--neutral-white);
+		color: var(--wp--preset--color--white);
 	}
+}
+
+.label-number {
+	color: var(--wp--preset--color--primary);
+	margin-right: 2px;
 }

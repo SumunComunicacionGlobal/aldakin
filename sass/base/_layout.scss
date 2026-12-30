@@ -1,6 +1,6 @@
 @use '../abstracts/mixins' as *;
 
-// Change default menu breakpoint to 1080px
+// Change default menu breakpoint to 1280px (con «Hablemos» dentro del menú, por debajo de 1280 no cabe en una línea)
 /*
 Source - https://stackoverflow.com/a/74963424
 Posted by Piiit
@@ -8,7 +8,7 @@ Retrieved 2026-02-20, License - CC BY-SA 4.0
 */
 
 /* copy of wp default css to a 1000px media query */
-@media (min-width: 1080px) {
+@media (min-width: 1280px) {
     .wp-block-navigation__responsive-container-open:not(.always-shown) {
         display: none !important;
     }
@@ -55,8 +55,7 @@ body .is-layout-flow {
 }
 
 body {
-    --wp--style--root--padding-right: 1rem;
-    --wp--style--root--padding-left: 1rem;
+    // ALDAKIN: el margen lateral lo define theme.json (32px móvil → 112px en 1440).
 
 
     #masthead {
@@ -134,17 +133,15 @@ body {
     }
 }
 
-.is-layout-constrained .wp-block-cover,
-.is-layout-constrained .wp-block-video video,
-.wp-block-group.has-background {
+.is-layout-constrained .wp-block-cover:not(.alignfull),
+.is-layout-constrained .wp-block-video:not(.is-style-framed) video,
+.wp-block-group.has-background:not(.alignfull) {
     border-radius: var(--wp--preset--border-radius--1)
 }
 
 @media ($above-tablet) {
     body {
-        padding: 2rem;
-        --wp--style--root--padding-right: 4rem;
-        --wp--style--root--padding-left: 4rem;
+        // ALDAKIN: diseño a sangre, sin marco alrededor de la página.
     
         #masthead {
             // top: 1rem;
@@ -158,9 +155,6 @@ body {
         }
     }  
 
-    .wp-block-columns {
-        gap: var(--wp--custom--layout--gap-x-large);
-    }
 }
 
 #colophon {

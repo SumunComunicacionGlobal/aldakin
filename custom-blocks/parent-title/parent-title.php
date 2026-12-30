@@ -6,9 +6,8 @@ function smn_render_parent_title_block( $attributes, $content ) {
     if ( $parent_id ) {
         $title = esc_html( get_the_title( $parent_id ) );
         return sprintf(
-            '<div %s id="parent-title-%s">%s</div>',
-            get_block_wrapper_attributes(),
-            esc_attr( $title ),
+            '<div %s>%s</div>',
+            get_block_wrapper_attributes( array( 'id' => 'parent-title-' . $parent_id ) ),
             $title
         );
     }

@@ -10,6 +10,10 @@ img.img-white {
     opacity: 0.8;
 }
 
+.entry-content .wp-block-image:not(.is-style-framed) img:not([src*=".svg"]) {
+    border-radius: var(--wp--preset--border-radius--1);
+}
+
 .cuadricula-logos {
     gap: var(--wp--custom--layout--gap-large);
 

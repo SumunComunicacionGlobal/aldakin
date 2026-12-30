@@ -1,8 +1,15 @@
 .wp-block-cover {
+
     &.is-style-cover-contain-background { 
         .wp-block-cover__image-background {
             object-fit: contain;
         }
     }
 
+    &.alignfull {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-top: var(--wp--preset--spacing--80);
+        padding-bottom: var(--wp--preset--spacing--80);
+    }
 }

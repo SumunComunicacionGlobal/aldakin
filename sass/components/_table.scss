@@ -1,0 +1,59 @@
+.wp-block-table {
+    overflow-x: auto;
+
+    table {
+        min-width: 800px;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: var(--wp--preset--border-radius--1);
+
+        > :first-child > tr:first-child > :first-child {
+            border-top-left-radius: var(--wp--preset--border-radius--1);
+        }
+
+        > :first-child > tr:first-child > :last-child {
+            border-top-right-radius: var(--wp--preset--border-radius--1);
+        }
+
+        > :last-child > tr:last-child > :first-child {
+            border-bottom-left-radius: var(--wp--preset--border-radius--1);
+        }
+
+        > :last-child > tr:last-child > :last-child {
+            border-bottom-right-radius: var(--wp--preset--border-radius--1);
+        }
+
+    }
+
+    &.is-style-sumun-specs {
+    	table {
+    		border-collapse: collapse;
+    		width: 100%;
+    	}
+
+    	th,
+    	td {
+    		border: 0;
+    		border-bottom: 1px solid var(--sumun-line);
+    		padding: 16px 0;
+    		text-align: left;
+    		vertical-align: top;
+    	}
+
+    	th {
+    		width: 30%;
+    		font-weight: 500;
+    		color: var(--wp--preset--color--text-medium);
+    	}
+    }
+
+    th,
+    td {
+        padding: var(--wp--preset--spacing--20);
+    }
+
+    th {
+        text-align: left;
+    }
+
+}

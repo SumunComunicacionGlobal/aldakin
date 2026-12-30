@@ -1,8 +1,25 @@
-.rank-math-breadcrumb,
-.breadcrumb {
-    font-size: var(--wp--preset--font-size--small);
+.rank-math-breadcrumb {
+	font-size: var(--wp--preset--font-size--small);
 
-    a {
-        text-decoration: none;
-    }
+	p {
+		margin: 0;
+
+		&::before {
+			content: "";
+			display: inline-block;
+			width: 4px;
+			height: 4px;
+			margin-inline-end: var(--wp--preset--spacing--05);
+			border-radius: 50%;
+			background-color: var(--wp--preset--color--primary);
+			vertical-align: middle;
+			margin-top: -2px;
+			margin-inline-start: -4px;
+		}
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
 }

@@ -29,9 +29,9 @@
   "scripts": {
     "watch": "sass --watch sass:./ custom-blocks:custom-blocks --source-map --style compressed",
     "compile:css": "sass sass:./ custom-blocks:custom-blocks --source-map && stylelint 'sass/**/*.scss'",
-    "compile:js": "uglifyjs assets/js/*.js > assets/js/smn.min.js",
+    "compile:js": "uglifyjs assets/js/smn.js > assets/js/smn.min.js",
     "bundle": "dir-archiver --src . --dest ../smn.zip --exclude .DS_Store .stylelintrc.json .eslintrc .git .gitattributes .github .gitignore README.md composer.json composer.lock node_modules vendor package-lock.json package.json .travis.yml phpcs.xml.dist sass style.css.map yarn.lock",
-    "sync": "browser-sync start --proxy 'https://blueprint.local' --files ['**/*.php', '*.*']",
+    "sync": "browser-sync start --proxy 'https://aldakin.local' --files ['**/*.php', '*.*']",
     "dev": "npm run watch & npm run sync"
   }
 }

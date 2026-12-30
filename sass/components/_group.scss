@@ -1,6 +1,6 @@
 @use '../abstracts/mixins' as *;
 
-.is-style-group-horizontal-scroll, .is-style-group-horizontal-scroll--btns {
+.is-style-group-horizontal-scroll, .is-style-group-horizontal-scroll-btns {
     padding: var(--wp--custom--layout--gap);
     gap: var(--wp--custom--layout--gap);
     display: flex;
@@ -83,7 +83,7 @@
             width: 56px;
             height: 56px;
             background-color: var(--wp--preset--color--neutral-60);
-            mask-image: url(./assets/icons-collection/IconOutlineArrow.svg);
+            mask-image: url(./assets/icons-collection/arrow-right-up.svg);
             mask-size: contain;
             mask-repeat: no-repeat;
             mask-position: center;
@@ -95,7 +95,7 @@
     }
 
     &:hover {
-        background-color: var(--wp--preset--color--black) !important;
+        background-color: var(--wp--preset--color--neutral-100) !important;
 
         > *:first-child:before {
             background-color: var(--wp--preset--color--secondary);
@@ -103,4 +103,133 @@
             transform: rotate(90deg);
         }
     }
+}
+
+.is-style-lined-group {
+
+    &.is-layout-grid {
+
+        > .wp-block-group {
+            border-top: 1px solid var(--wp--preset--color--secondary-30);
+            border-bottom: 1px solid var(--wp--preset--color--secondary-30);
+            padding-top: var(--wp--preset--spacing--20);
+            padding-bottom: var(--wp--preset--spacing--20);
+            margin-bottom: -1px;
+        }
+
+        // Separadores verticales: cada tarjeta dibuja una línea en el centro del
+        // hueco a su izquierda (entre su borde superior e inferior, sin cruzarlos).
+        // La de la primera columna de cada fila queda fuera del grid y el clip la
+        // oculta, así funciona con cualquier número de columnas y en una sola
+        // columna no se ve ninguna. El hueco horizontal lo fija --lined-gap.
+        // El hueco es el que tenga configurado el bloque: inc/smn_lined-group.php lo
+        // copia en --lined-gap para centrar el separador (48px solo como reserva).
+        --lined-gap: 48px;
+        overflow-x: clip;
+
+        > .wp-block-group {
+            position: relative;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: var(--wp--preset--spacing--20);
+                bottom: var(--wp--preset--spacing--20);
+                left: calc(var(--lined-gap) / -2 - 0.5px);
+                width: 1px;
+                background: var(--wp--preset--color--secondary-30);
+                pointer-events: none;
+            }
+        }
+
+        // Aire entre el texto y el separador: al menos 24px (spacing 20) a cada lado de la
+        // línea. Si el hueco del bloque ya lo da (48px o más), no se añade nada; con huecos
+        // pequeños (p. ej. 16px) cada celda gana el relleno que falta. En una sola columna
+        // (móvil) no hay separador y el texto sigue alineado al borde.
+        // El footer se queda como está.
+        @media (min-width: 782px) {
+            &:not(.site-footer *) > .wp-block-group {
+                padding-inline: max(0px, calc(var(--wp--preset--spacing--20) - var(--lined-gap) / 2));
+            }
+        }
+    }
+
+}
+
+// ---------- Lined group solo horizontal (Figma 5139-33709, «Beneficios» y «Reconocimientos») ----------
+// Rejilla de celdas con una línea arriba y otra abajo de cada una, metidas 24 px a cada lado
+// (el texto queda alineado con ellas) y sin separadores verticales. La línea de abajo cierra
+// cada celda a su altura. El número de columnas y el hueco los pone el bloque (layout grid).
+.is-style-lined-group-horizontal-only {
+	--lined-h-color: var(--wp--preset--color--secondary-30);
+	--lined-h-inset: var(--wp--preset--spacing--20);
+	align-items: start;
+
+	> .wp-block-group {
+		position: relative;
+		margin: 0 !important;
+		padding: var(--wp--preset--spacing--30) var(--lined-h-inset) var(--wp--preset--spacing--10);
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			left: var(--lined-h-inset);
+			right: var(--lined-h-inset);
+			height: 1px;
+			background: var(--lined-h-color);
+			pointer-events: none;
+		}
+
+		&::before { top: 0; }
+		&::after { bottom: 0; }
+
+		> :first-child { margin-top: 0; }
+		> :last-child { margin-bottom: 0; }
+	}
+
+	// En una columna (móvil) las líneas van a todo el ancho, como el resto del contenido.
+	@media (max-width: 781px) {
+		--lined-h-inset: 0px;
+	}
+}
+
+.is-style-section-green .is-style-lined-group-horizontal-only,
+.is-style-section-navy .is-style-lined-group-horizontal-only {
+	--lined-h-color: rgb(255 255 255 / 40%);
+}
+
+// ---------- Lined group vertical (Figma 5139-33149, columna «Pasos») ----------
+// Cada hijo de la rejilla es un paso: línea vertical a su izquierda (solo a la altura del
+// hijo) y línea horizontal debajo, metida 24px a cada lado y centrada en el hueco de 24px
+// entre pasos; el primero lleva también una arriba. Con pseudo-elementos, así sirve para
+// cualquier número de hijos y de columnas (cada columna con su vertical).
+.is-style-lined-group-vertical.is-layout-grid {
+	--lined-v-gap: var(--wp--preset--spacing--20);
+	--lined-v-color: var(--wp--preset--color--secondary-30);
+	row-gap: var(--lined-v-gap) !important;
+	padding-block: calc(var(--lined-v-gap) / 2);
+
+	> * {
+		position: relative;
+		margin: 0 !important;
+		padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20) 0;
+		border-left: 1px solid var(--lined-v-color);
+
+		&::after,
+		&:first-child::before {
+			content: '';
+			position: absolute;
+			left: var(--wp--preset--spacing--20);
+			right: var(--wp--preset--spacing--20);
+			height: 1px;
+			background: var(--lined-v-color);
+			pointer-events: none;
+		}
+
+		&::after { bottom: calc(var(--lined-v-gap) / -2 - 0.5px); }
+		&:first-child::before { top: calc(var(--lined-v-gap) / -2 - 0.5px); }
+
+		> :last-child { margin-bottom: 0; }
+	}
 }

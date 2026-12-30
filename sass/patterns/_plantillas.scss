@@ -1,0 +1,571 @@
+// Plantillas T4, T7 y T8: hero oscuro, listados, tarjetas por servicio y post.
+
+// ---------- Eyebrow con «+» (caption) ----------
+p.is-style-eyebrow,
+.wp-block-post-terms.is-style-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--05);
+	margin: 0;
+	color: var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--caption);
+	letter-spacing: var(--wp--custom--letter-spacing--caption);
+	line-height: 1;
+	text-transform: uppercase;
+
+	&::before {
+		content: "";
+		flex: none;
+		width: 16px;
+		height: 16px;
+		background-color: currentColor;
+		mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+.is-style-section-green,
+.is-style-section-navy, .is-style-section-blue,
+.aldakin-hero--dark,
+.aldakin-dossier {
+	:is(p, .wp-block-post-terms).is-style-eyebrow {
+		color: var(--wp--preset--color--primary-40);
+	}
+}
+
+// ---------- Migas con «+» (hero oscuro) ----------
+.wp-block-breadcrumbs.is-style-plus {
+	color: var(--wp--preset--color--primary-40);
+	font-size: var(--wp--preset--font-size--caption);
+	letter-spacing: var(--wp--custom--letter-spacing--caption);
+	text-transform: uppercase;
+
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		line-height: 1;
+
+		&::before {
+			content: "";
+			width: 16px;
+			height: 16px;
+			background-color: currentColor;
+			mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+		}
+
+		&::after {
+			display: none;
+		}
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+// ---------- Hero oscuro (listados y post) ----------
+.aldakin-hero.aldakin-hero--dark {
+	align-items: flex-end;
+	min-height: 832px;
+	color: var(--wp--preset--color--white);
+
+	.wp-block-cover__image-background {
+		mix-blend-mode: color-dodge;
+	}
+
+	.aldakin-hero__lead {
+		color: var(--wp--preset--color--neutral-20);
+		max-width: 680px;
+	}
+
+	.aldakin-hero__title {
+		max-width: 1000px;
+	}
+
+	@media (max-width: 781px) {
+		min-height: 560px;
+	}
+}
+
+// ---------- Filtros por término (core/categories con taxonomía) ----------
+.aldakin-filtros {
+	padding-top: var(--wp--preset--spacing--20);
+	padding-bottom: var(--wp--preset--spacing--20);
+	border-bottom: 1px solid var(--wp--preset--color--neutral-20);
+
+	.aldakin-filtros__row {
+		gap: var(--wp--preset--spacing--20);
+		align-items: center;
+
+		> p {
+			min-width: 80px;
+			margin: 0;
+			color: var(--wp--preset--color--neutral-60);
+		}
+	}
+
+	+ .aldakin-listado {
+		margin-top: 0;
+	}
+}
+
+ul.wp-block-categories.is-style-chips,
+.is-style-chips ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--05);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px var(--wp--preset--spacing--10);
+		border: 1px solid var(--wp--preset--color--neutral-30);
+		border-radius: var(--wp--preset--border-radius--1);
+		color: var(--wp--preset--color--foreground);
+		font-size: var(--wp--preset--font-size--caption);
+		line-height: 1.5;
+		text-decoration: none;
+
+		&:hover {
+			border-color: var(--wp--preset--color--primary-80);
+		}
+	}
+
+	.current-cat a,
+	a.is-active {
+		background-color: var(--wp--preset--color--primary-80);
+		border-color: var(--wp--preset--color--primary-80);
+		color: var(--wp--preset--color--white);
+	}
+}
+
+// ---------- Colores por categoría del blog ----------
+// Los proyectos usan siempre el color por defecto: los colores por
+// especialidad solo van en el bloque Especialidades de la Home.
+.category-actualidad {
+	--aldakin-term-color: var(--wp--preset--color--tertiary-70);
+}
+
+.category-proyectos-subvencionados {
+	--aldakin-term-color: var(--wp--preset--color--primary-80);
+}
+
+.wp-block-post.type-post .wp-block-group.is-style-card-dark {
+	background-color: var(--aldakin-term-color, var(--wp--preset--color--secondary-70));
+
+	> .wp-block-group {
+		background-color: var(--aldakin-term-color, var(--wp--preset--color--secondary-70));
+	}
+}
+
+// Etiqueta del término dentro de la tarjeta.
+.is-style-card-dark .wp-block-post-terms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--05);
+	font-size: var(--wp--preset--font-size--caption);
+	line-height: 1;
+	text-transform: uppercase;
+
+	a {
+		display: inline-block;
+		padding: 6px var(--wp--preset--spacing--10) 4px;
+		border: 1px solid currentColor;
+		border-radius: var(--wp--preset--border-radius--1);
+		background: rgb(255 255 255 / 20%); // Button/Outline sobre tarjeta (Figma 4800:7294)
+		line-height: 16px;
+	}
+
+	.wp-block-post-terms__separator {
+		display: none;
+	}
+}
+
+.sin-ficha .wp-block-post-title {
+	color: inherit;
+}
+
+// Tarjeta destacada (primera del blog): a todo el ancho.
+.aldakin-posts-destacado .is-style-card-dark > .wp-block-post-featured-image img {
+	height: 320px;
+}
+
+// Paginación Aldakin
+.wp-block-query-pagination {
+
+}
+
+// Paginación tipo «Cargar más».
+.aldakin-mas.wp-block-query-pagination {
+	justify-content: center;
+	margin-top: var(--wp--preset--spacing--60);
+
+	.wp-block-query-pagination-next,
+	.wp-block-query-pagination-previous {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20) var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+		border-radius: var(--wp--preset--border-radius--1);
+		background-color: var(--wp--preset--color--primary-80);
+		color: var(--wp--preset--color--white);
+		letter-spacing: var(--wp--custom--letter-spacing--button);
+		text-decoration: none;
+
+		&:hover {
+			background-color: var(--wp--preset--color--primary-90);
+		}
+	}
+
+	.wp-block-query-pagination-numbers {
+		display: none;
+	}
+}
+
+// ---------- Post individual (T8) ----------
+.aldakin-post__autor {
+	gap: var(--wp--preset--spacing--10);
+	align-items: center;
+
+	.wp-block-avatar img {
+		border-radius: 50%;
+	}
+
+	> * {
+		margin: 0;
+	}
+}
+
+.aldakin-tag-solid a,
+.wp-block-post-terms.aldakin-tag-solid a {
+	display: inline-block;
+	padding: 4px var(--wp--preset--spacing--10) 2px;
+	border-radius: var(--wp--preset--border-radius--1);
+	background-color: var(--wp--preset--color--primary-80);
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--caption);
+	letter-spacing: var(--wp--custom--letter-spacing--caption);
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.aldakin-post__cols.wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+	align-items: flex-start;
+
+	> .wp-block-column:first-child > .wp-block-group,
+	> .wp-block-column:last-child > .wp-block-group {
+		position: sticky;
+		top: var(--wp--preset--spacing--80);
+	}
+}
+
+.aldakin-toc {
+	border-top: 2px solid var(--wp--preset--color--primary);
+	padding-top: var(--wp--preset--spacing--10);
+
+	// Píldora en una sola línea aunque la columna lateral sea estrecha.
+	p.is-style-badge-outline {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--small);
+		white-space: nowrap;
+	}
+
+	ol {
+		margin: var(--wp--preset--spacing--10) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li + li {
+		margin-top: var(--wp--preset--spacing--05);
+	}
+
+	a {
+		color: var(--wp--preset--color--neutral-60);
+		font-size: var(--wp--preset--font-size--small);
+		text-decoration: none;
+		line-height: var(--wp--custom--line-height--headings) !important;
+
+		&:hover,
+		&.is-active {
+			color: var(--wp--preset--color--foreground);
+		}
+	}
+}
+
+.aldakin-share-card {
+	padding: var(--wp--preset--spacing--20);
+	border-radius: var(--wp--preset--border-radius--1);
+	background-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+
+	:is(p.is-style-badge-outline, .is-style-eyebrow) {
+		color: inherit;
+	}
+}
+
+.aldakin-share {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--05);
+	margin: var(--wp--preset--spacing--10) 0 0;
+	padding: 0;
+	list-style: none;
+
+	a,
+	button {
+		display: inline-block;
+		padding: 4px var(--wp--preset--spacing--10) 2px;
+		border: 0;
+		border-radius: var(--wp--preset--border-radius--1);
+		background-color: var(--wp--preset--color--primary-80);
+		color: var(--wp--preset--color--white);
+		font: inherit;
+		font-size: var(--wp--preset--font-size--caption);
+		letter-spacing: var(--wp--custom--letter-spacing--caption);
+		text-transform: uppercase;
+		text-decoration: none;
+		cursor: pointer;
+	}
+}
+
+// Cuerpo del artículo: lista con «+», notas y cita.
+.aldakin-post__body {
+	ul,
+	ol {
+		margin-bottom: var(--wp--preset--spacing--30);	
+	}
+
+	ul:not([class*="is-style"]) {
+		list-style: none;
+		padding: 0;
+
+		li {
+			position: relative;
+			padding-left: var(--wp--preset--spacing--30);
+
+			&::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: .3em;
+				width: 16px;
+				height: 16px;
+				background-color: var(--wp--preset--color--primary);
+				mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+			}
+
+			+ li {
+				margin-top: var(--wp--preset--spacing--10);
+			}
+		}
+	}
+
+	.wp-block-pullquote,
+	.wp-block-quote.is-style-plain {
+		border: 0;
+		padding: 0;
+		color: var(--wp--preset--color--primary);
+		font-size: var(--wp--preset--font-size--heading-4);
+		font-style: normal;
+		text-align: left;
+	}
+
+	.wp-block-group.is-style-section-green {
+		padding: var(--wp--preset--spacing--30);
+		border-radius: var(--wp--preset--border-radius--1);
+	}
+
+	h2 {
+		font-size: var(--wp--preset--font-size--heading-3);
+		margin-bottom: var(--wp--preset--spacing--20);
+	}
+
+	h3 {
+		font-size: var(--wp--preset--font-size--heading-4);
+		margin-bottom: var(--wp--preset--spacing--10);
+	}
+
+	> img {
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--wp--preset--border-radius--1);
+		margin: var(--wp--preset--spacing--20) 0;
+	}
+
+}
+
+// Primera entrada a todo el ancho en el listado del blog (solo en la 1.ª página).
+body:not(.paged) .aldakin-posts-destacado .wp-block-post-template > li:first-child {
+	grid-column: 1 / -1;
+}
+
+.aldakin-listado,
+.aldakin-relacionados {
+	margin-top: var(--wp--preset--spacing--60);
+}
+
+.aldakin-share-card .wp-block-post-title {
+	margin-block: var(--wp--preset--spacing--10);
+}
+
+.aldakin-post__body > * {
+	max-width: none;
+	margin-inline: 0;
+}
+
+// La lista «Todos» de los filtros es una fila de chips, sin viñeta.
+ul.is-style-chips:not(.wp-block-categories) {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	a {
+		display: inline-flex;
+		padding: 4px var(--wp--preset--spacing--10);
+		border: 1px solid var(--wp--preset--color--neutral-30);
+		border-radius: var(--wp--preset--border-radius--1);
+		color: var(--wp--preset--color--foreground);
+		font-size: var(--wp--preset--font-size--caption);
+		line-height: 1.5;
+		text-decoration: none;
+	}
+}
+
+// Fila de filtro sin términos con proyectos (p. ej. sectores aún sin asignar): se oculta.
+.aldakin-filtros__row:has(.cat-item-none) {
+	display: none;
+}
+
+// Archivo de categoría y página del blog: la primera entrada (solo en la 1.ª página) ocupa las
+// 3 columnas como «Card/Horizontal» de Figma (5139-33053): imagen a la izquierda y texto a la
+// derecha, sobre la Card Blog (sigue siendo clicable entera). En móvil y tablet se apila.
+body:is(.category, .blog):not(.paged) .aldakin-listado .wp-block-post-template > li:first-child {
+	grid-column: 1 / -1;
+
+	> .aldakin-card-blog.wp-block-group {
+		border: 1px solid var(--wp--preset--color--neutral-20);
+		border-radius: 16px;
+		padding: 8px !important;
+
+		> .wp-block-post-featured-image {
+			margin: 0;
+			border-radius: 8px;
+
+			img { border-radius: 8px !important; }
+		}
+
+		> .wp-block-post-terms {
+			top: 24px !important;
+			left: 24px !important;
+			margin: 0 !important;
+		}
+
+		> .wp-block-group {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			padding: 16px 24px !important;
+
+			> * { margin: 0; }
+
+			> .wp-block-group:first-child {
+				font-size: var(--wp--preset--font-size--small);
+				line-height: 1.5;
+				color: var(--wp--preset--color--neutral-60);
+
+				.wp-block-icon svg {
+					width: 16px;
+					height: 16px;
+				}
+			}
+
+			> .aldakin-card-blog__title {
+				font-size: var(--wp--preset--font-size--heading-3) !important;
+				line-height: 1.2;
+			}
+
+			> .wp-block-post-excerpt {
+				max-width: 440px;
+				font-size: var(--wp--preset--font-size--body) !important;
+				line-height: 1.5;
+			}
+
+			// Botón «Leer más» (Button/Link de Figma): decorativo, la tarjeta entera ya es el enlace.
+			&::after {
+				content: 'Leer más';
+				align-self: flex-end;
+				margin-top: auto;
+				padding: 16px 32px 0 0;
+				background: url("./assets/icons-collection/arrow-right.svg") right bottom / 24px 24px no-repeat;
+				color: var(--wp--preset--color--primary);
+				font-size: var(--wp--preset--font-size--body);
+				line-height: 1.5;
+				transition: padding .3s ease, background-position .3s ease;
+			}
+		}
+
+		&:is(:hover, :focus-within) > .wp-block-group::after {
+			background-position: right -4px bottom;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		> .aldakin-card-blog.wp-block-group {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+
+			// La imagen no marca el alto: cubre su columna, que mide lo que el texto (mínimo 200 px).
+			> .wp-block-post-featured-image {
+				position: relative;
+				height: auto;
+				min-height: 200px;
+				aspect-ratio: auto !important;
+
+				a { position: absolute; inset: 0; }
+
+				img {
+					position: absolute;
+					inset: 0;
+					width: 100%;
+					height: 100% !important;
+					aspect-ratio: auto !important;
+					object-fit: cover;
+				}
+			}
+
+			> .wp-block-group { justify-content: space-between; }
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		> .aldakin-card-blog.wp-block-group > .wp-block-group::after { transition: none; }
+	}
+}

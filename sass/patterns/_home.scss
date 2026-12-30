@@ -1,0 +1,616 @@
+@use '../abstracts/mixins' as *;
+
+// Home (T1): secciones propias de la portada.
+
+// ---------- Botón contorno con flecha ----------
+.wp-block-button.is-style-outline-icon-arrow .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--05);
+	padding-left: var(--wp--preset--spacing--30);
+	padding-right: var(--wp--preset--spacing--20);
+	background-color: transparent;
+	border: 1px solid currentColor;
+	color: var(--wp--preset--color--primary-80);
+
+	&::after {
+		content: "";
+		flex: none;
+		width: 24px;
+		height: 24px;
+		background-color: currentColor;
+		mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+		transition: transform .3s ease;
+	}
+
+	&:hover {
+		background-color: var(--wp--preset--color--primary-10);
+		&::after { transform: translateX(4px); }
+	}
+}
+
+// En fondos claros, el contorno «+» también va en verde.
+:is(.is-style-section-white, .is-style-section-light) .wp-block-button.is-style-outline-icon-plus .wp-block-button__link {
+	color: var(--wp--preset--color--primary-80);
+}
+
+// Etiqueta blanca sobre fondos oscuros.
+:is(.aldakin-hero--dark, .aldakin-clientes, .aldakin-video__nota) :is(p, .wp-block-post-terms).is-style-badge-outline {
+	color: var(--wp--preset--color--white);
+}
+
+// ---------- Especialidades (colores por especialidad SOLO aquí) ----------
+.aldakin-especialidades {
+	.aldakin-esp {
+		--esp: var(--wp--preset--color--secondary);
+		--esp-btn: var(--wp--preset--color--secondary-50);
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding-top: var(--wp--preset--spacing--20);
+
+		&--2 { --esp: var(--wp--preset--color--tertiary-70); --esp-btn: var(--wp--preset--color--tertiary-70); }
+		&--3 { --esp: var(--wp--preset--color--primary); --esp-btn: var(--wp--preset--color--primary-80); }
+		&--4 { --esp: var(--wp--preset--color--accent-80); --esp-btn: var(--wp--preset--color--accent-80); }
+
+		> .wp-block-buttons {
+			margin-top: auto;
+			padding-top: var(--wp--preset--spacing--30);
+
+			.wp-block-button { width: 100%; }
+
+			.wp-block-button__link {
+				width: 100%;
+				justify-content: center;
+				background-color: var(--esp-btn);
+				border: 0;
+				color: var(--wp--preset--color--white);
+			}
+		}
+	}
+
+	.aldakin-esp__num {
+		margin: 0 0 var(--wp--preset--spacing--40);
+		color: transparent;
+		-webkit-text-stroke: 1.5px var(--esp);
+		font-family: var(--wp--preset--font-family--font-display);
+		font-size: clamp(5rem, 9vw, 8.5rem);
+		line-height: 1;
+		letter-spacing: -.02em;
+	}
+
+	.aldakin-esp__titulo {
+		min-height: 2.4em;
+		margin: 0;
+		padding-bottom: var(--wp--preset--spacing--10);
+		border-bottom: 2px solid var(--esp);
+		color: var(--esp);
+		font-weight: 700;
+	}
+
+	.aldakin-esp__texto {
+		margin-top: var(--wp--preset--spacing--20);
+	}
+
+	// Separadores verticales entre columnas (como «Pasos»).
+	.wp-block-columns.aldakin-esp-cols {
+		gap: 0;
+
+		> .wp-block-column {
+			padding-inline: var(--wp--preset--spacing--10);
+
+			&:first-child { padding-left: 0; }
+			&:last-child { padding-right: 0; }
+
+			+ .wp-block-column {
+				border-left: 2px solid var(--wp--preset--color--primary-30);
+			}
+		}
+	}
+}
+
+// ---------- Cadena de valor ----------
+ul.aldakin-cadena {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0;
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+	border: 2px solid var(--wp--preset--color--primary);
+	border-radius: var(--wp--preset--border-radius--1);
+	list-style: none;
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		padding: 10px var(--wp--preset--spacing--20);
+		color: var(--wp--preset--color--primary);
+		font-size: var(--wp--preset--font-size--big);
+		font-weight: 700;
+
+		&::after {
+			content: "";
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url("./assets/img/arrow-caption.svg") center / 24px 13px no-repeat;
+		}
+
+		+ li { border-left: 2px solid var(--wp--preset--color--primary); }
+		&::before { display: none; }
+	}
+
+	a { color: inherit; text-decoration: none; }
+
+	@media (max-width: 781px) {
+		li + li { border-left: 0; }
+	}
+}
+
+// ---------- Vídeo ----------
+.aldakin-video {
+	.aldakin-video__media {
+		position: relative;
+		margin-top: var(--wp--preset--spacing--60);
+		min-height: 800px;
+
+		@media (max-width: 781px) { min-height: 420px; }
+
+		// El contenedor interior de la portada solo mide lo que su texto: se deja estático para que
+		// la nota se coloque respecto a la portada entera (abajo a la derecha del vídeo).
+		> .wp-block-cover__inner-container {
+			position: static;
+
+			> * { position: relative; z-index: 2; }
+		}
+	}
+
+	.aldakin-video__marca {
+		font-family: monospace;
+		font-size: var(--wp--preset--font-size--small);
+		letter-spacing: .1em;
+		text-transform: uppercase;
+	}
+
+	.aldakin-video__media .aldakin-video__nota {
+		position: absolute;
+		right: max(37px, calc((100% - var(--wp--style--global--wide-size, 1216px)) / 2));
+		bottom: 98px;
+		width: 262px;
+		margin: 0;
+		padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) 60px;
+		border-radius: var(--wp--preset--border-radius--1);
+		background: var(--wp--preset--color--secondary-80) url("./assets/img/card-plus.svg") right 24px bottom 24px / 35px no-repeat;
+		color: var(--wp--preset--color--white);
+		font-size: var(--wp--preset--font-size--small);
+
+		@media (max-width: 781px) { right: 24px; bottom: 24px; left: 24px; width: auto; }
+	}
+}
+
+// ---------- Cifras ----------
+.aldakin-cifras {
+	.aldakin-cifras__fila {
+		gap: 0;
+		align-items: center;
+		padding-block: var(--wp--preset--spacing--20);
+
+		> .wp-block-column { padding-inline: var(--wp--preset--spacing--30); }
+		> .wp-block-column + .wp-block-column { border-left: 2px solid var(--wp--preset--color--primary-30); }
+	}
+
+	.aldakin-cifras__anio {
+		margin: var(--wp--preset--spacing--05) 0 0;
+		color: var(--wp--preset--color--primary);
+		font-family: var(--wp--preset--font-family--font-display);
+		font-size: var(--wp--preset--font-size--display);
+		line-height: 1;
+	}
+
+	.aldakin-metricas {
+		margin-top: var(--wp--preset--spacing--60);
+	}
+}
+
+// Fila de métricas con borde (cifras y proyecto destacado).
+.wp-block-columns.aldakin-metricas {
+	gap: 0;
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
+	border: 2px solid var(--wp--preset--color--primary);
+	border-radius: var(--wp--preset--border-radius--1);
+	text-align: center;
+
+	> .wp-block-column {
+		padding: 10px var(--wp--preset--spacing--10);
+
+		+ .wp-block-column { border-left: 2px solid var(--wp--preset--color--primary); }
+
+		> * { margin: 0; }
+	}
+
+	.aldakin-metricas__valor {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		color: var(--wp--preset--color--primary);
+		font-size: var(--wp--preset--font-size--heading-3);
+		font-weight: 700;
+		line-height: 1.2;
+
+		&::before {
+			content: "";
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url("./assets/img/arrow-caption.svg") center / 24px 13px no-repeat;
+		}
+	}
+
+	.aldakin-metricas__label {
+		margin-top: var(--wp--preset--spacing--05);
+		color: var(--wp--preset--color--secondary-100);
+	}
+
+	@media (max-width: 781px) {
+		> .wp-block-column + .wp-block-column { border-left: 0; border-top: 2px solid var(--wp--preset--color--primary); }
+	}
+}
+
+// ---------- Innovación ----------
+.aldakin-innovacion {
+	.aldakin-innovacion__cols { gap: var(--wp--preset--spacing--60); }
+
+	.aldakin-innovacion__otros {
+		margin-top: var(--wp--preset--spacing--60);
+		padding-top: var(--wp--preset--spacing--20);
+		border-top: 2px solid var(--wp--preset--color--primary);
+		max-width: 400px;
+
+		> * { margin: 0 0 var(--wp--preset--spacing--10); }
+	}
+
+	h2 strong { font-weight: 700; }
+}
+
+.aldakin-destacado {
+	padding: var(--wp--preset--spacing--30);
+	border: 2px solid var(--wp--preset--color--primary);
+	border-radius: 24px;
+	background: rgb(255 255 255 / 40%);
+
+	> * { margin-block: 0; }
+	> * + * { margin-top: var(--wp--preset--spacing--20); }
+
+	.wp-block-image img {
+		width: 100%;
+		height: 280px;
+		object-fit: cover;
+	}
+
+	.aldakin-destacado__cabecera {
+		gap: 12px;
+		align-items: center;
+
+		> * { margin: 0; }
+	}
+
+	.aldakin-destacado__nombre {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--wp--preset--color--primary);
+
+		&::before {
+			content: "";
+			width: 27px;
+			height: 27px;
+			background-color: currentColor;
+			mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+		}
+	}
+
+	.aldakin-destacado__metricas {
+		gap: 0;
+		padding-top: var(--wp--preset--spacing--10);
+		border-top: 2px solid var(--wp--preset--color--primary);
+
+		> .wp-block-column {
+			padding-inline: var(--wp--preset--spacing--10);
+
+			&:first-child { padding-left: 0; }
+			+ .wp-block-column { border-left: 2px solid var(--wp--preset--color--primary); }
+			> * { margin: 0; }
+		}
+
+		.aldakin-destacado__cifra {
+			color: var(--wp--preset--color--primary);
+			line-height: 1.2;
+		}
+
+		.aldakin-destacado__caption {
+			margin-top: var(--wp--preset--spacing--10);
+			font-size: var(--wp--preset--font-size--caption);
+			letter-spacing: var(--wp--custom--letter-spacing--caption);
+			text-transform: uppercase;
+			line-height: 1;
+		}
+	}
+}
+
+// ---------- Clientes ----------
+.aldakin-clientes.wp-block-cover {
+	padding-block: var(--wp--preset--spacing--80);
+
+	// Figma 07 · Clientes: fondo primary-80 con la textura degradada encima al 50 %.
+	// El color de superposición queda por debajo de la imagen en lugar de taparla.
+	.wp-block-cover__background { z-index: 0; opacity: 1; }
+	.wp-block-cover__image-background { z-index: 1; opacity: .5; }
+	.wp-block-cover__inner-container { z-index: 2; }
+
+	.wp-block-separator.is-style-plus-row {
+		margin-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--60);
+
+		& + * + .wp-block-separator.is-style-plus-row { margin-block: var(--wp--preset--spacing--60) 0; }
+	}
+
+	.aldakin-logos {
+		gap: 0;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		> .wp-block-image {
+			flex: 0 0 200px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 88px;
+			margin: 0;
+			border-right: 2px solid var(--wp--preset--color--white);
+
+			img { max-width: 150px; max-height: 47px; width: auto; height: auto; }
+		}
+	}
+}
+
+// ---------- Credenciales ----------
+.aldakin-credenciales {
+
+	.aldakin-credenciales__cols {
+		gap: 0;
+
+		> .wp-block-column { flex: 0 1 283px; }
+
+		margin-block: var(--wp--preset--spacing--60);
+
+		> .wp-block-column {
+			padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--10) var(--wp--preset--spacing--30);
+			border-block: 2px solid var(--wp--preset--color--primary);
+
+			&:not(:first-child) { margin-left: 22px; }
+			&:not(:first-child)::before {
+				content: "";
+				position: absolute;
+				margin-left: calc(-1 * var(--wp--preset--spacing--10) - 12px);
+				top: 0;
+				bottom: 0;
+				border-left: 2px solid var(--wp--preset--color--primary);
+			}
+			position: relative;
+		}
+	}
+
+	.aldakin-credenciales__titulo {
+		display: flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		margin: 0 0 var(--wp--preset--spacing--30);
+		color: var(--wp--preset--color--primary);
+		font-size: var(--wp--preset--font-size--caption);
+		letter-spacing: var(--wp--custom--letter-spacing--caption);
+		text-transform: uppercase;
+		line-height: 1;
+
+		&::before {
+			content: "";
+			width: 24px;
+			height: 13px;
+			background-color: currentColor;
+			mask: url("./assets/img/arrow-caption.svg") center / contain no-repeat;
+		}
+	}
+
+	@media (max-width: 1100px) {
+		background-size: 0 0, auto;
+	}
+}
+
+.aldakin-credenciales ul.aldakin-sellos,
+.is-style-list-asterisco,
+.is-style-list-asterisco-separador {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+
+		&::before {
+			content: "";
+			flex: none;
+			width: 1rem;
+			height: 1rem;
+			background-color: var(--wp--preset--color--primary);
+			mask-image: url("./assets/icons-collection/asterisco.svg");
+			mask-repeat: no-repeat;
+			mask-position: center;
+			mask-size: contain;
+			margin-top: .25em;
+		}
+
+		+ li { margin-top: var(--wp--preset--spacing--10); }
+	}
+
+	&.is-style-list-asterisco-separador {
+		li {
+			border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+			margin-top: var(--wp--preset--spacing--20);
+			padding-bottom: var(--wp--preset--spacing--20);
+		}
+	}
+}
+
+// Elemento con título en negrita y texto debajo (<strong>Título</strong><br>texto, Figma
+// 5139-33709 «Cifras»): el asterisco ocupa las dos líneas, el título va grande y el texto gris.
+:is(.is-style-list-asterisco, .is-style-list-asterisco-separador) li:has(> strong:first-child + br) {
+	display: block;
+	position: relative;
+	padding-left: calc(1.5rem + var(--wp--preset--spacing--10));
+	color: var(--wp--preset--color--neutral-60);
+
+	&::before {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-top: .2em;
+	}
+
+	> br { display: none; }
+
+	> strong {
+		display: block;
+		color: var(--wp--preset--color--foreground);
+		font-size: var(--wp--preset--font-size--heading-5);
+		font-weight: 600;
+		line-height: 1.3;
+	}
+}
+
+ul.aldakin-pills {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+// ---------- Divisiones (Figma 5139-32818) ----------
+// Filas a la izquierda y foto a la derecha. Con JS (assets/js/divisiones.js) el
+// bloque se fija y el scroll recorre las filas; sin JS o con movimiento reducido
+// todas las filas se ven activas y las fotos van una debajo de otra.
+.aldakin-div__cols {
+	column-gap: clamp(2rem, 6.67vw, 6rem);
+}
+
+.aldakin-div__list {
+	> * + * { margin-block-start: 0; }
+}
+
+.aldakin-div__item {
+	padding: var(--wp--preset--spacing--10) 0 var(--wp--preset--spacing--20) var(--wp--preset--spacing--20);
+	box-shadow: inset 1px 0 0 var(--wp--preset--color--secondary-30);
+	transition: opacity .4s ease, filter .4s ease, box-shadow .4s ease;
+
+	h3 { margin: 0; }
+
+	p { margin-top: var(--wp--preset--spacing--05); }
+}
+
+.aldakin-div__slide.wp-block-cover {
+	border-radius: 16px;
+	overflow: hidden;
+
+	// Foto limpia, como en Figma: sin la capa oscura de la portada.
+	.wp-block-cover__background { opacity: 0 !important; }
+
+	.bg-blur {
+		// Fondo de Figma (#131f2a al 80 %); pisa el color puesto en el editor.
+		background-color: rgb(19 31 42 / .8) !important;
+		width: 100%;
+		align-items: center;
+		border-radius: 8px;
+		-webkit-backdrop-filter: blur(4px);
+		backdrop-filter: blur(4px);
+
+		p { margin: 0; }
+
+		.wp-block-button__link { white-space: nowrap; }
+	}
+}
+
+.aldakin-div__media {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20);
+
+	> .aldakin-div__slide { margin: 0; }
+}
+
+// Interactivo (lo activa el JS solo en escritorio y sin movimiento reducido).
+.aldakin-div__cols.is-interactive {
+	.aldakin-div__item {
+		cursor: pointer;
+
+		&:not(.is-active) {
+			opacity: .5;
+			filter: grayscale(1);
+		}
+
+		&.is-active {
+			box-shadow: inset 2px 0 0 var(--wp--preset--color--secondary);
+
+			h3 {
+				color: var(--wp--preset--color--secondary-70);
+				font-weight: 600;
+			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp--preset--color--secondary);
+			outline-offset: 2px;
+		}
+	}
+
+	.aldakin-div__media {
+		position: relative;
+		display: block;
+		min-height: 480px;
+
+		> .aldakin-div__slide {
+			position: absolute;
+			inset: 0;
+			min-height: 0;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity .5s ease, visibility 0s linear .5s;
+
+			&.is-active {
+				opacity: 1;
+				visibility: visible;
+				transition: opacity .5s ease, visibility 0s;
+			}
+		}
+	}
+}
+
+// Móvil: filas apiladas y fotos en tira horizontal deslizable.
+@media ($below-mobile) {
+	.aldakin-div__media {
+		flex-direction: row;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		> .aldakin-div__slide {
+			flex: 0 0 85%;
+			min-height: 420px;
+			scroll-snap-align: center;
+		}
+	}
+}

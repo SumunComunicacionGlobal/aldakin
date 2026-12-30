@@ -1,6 +1,11 @@
 @use '../abstracts/mixins' as *;
 .wpcf7-form {
 
+	label > .wpcf7-form-control-wrap {
+		margin-top: var(--wp--preset--spacing--05);
+		display: block;
+	}
+
 	.wpcf7-acceptance .wpcf7-list-item {
 		margin: 0;
 	}
@@ -22,13 +27,33 @@
 			}
 		}
 
+		.sumun-form {
+			.wpcf7 label {
+				display: block;
+				font-size: var(--wp--preset--font-size--small, 14px);
+			}
+
+			.wpcf7 input:not([type="checkbox"]):not([type="submit"]),
+			.wpcf7 select,
+			.wpcf7 textarea {
+				width: 100%;
+				margin-top: 6px;
+				padding: 12px 16px;
+				border: 1px solid var(--wp--preset--color--neutral-30, #bfc2c5);
+				border-radius: var(--sumun-radius);
+				background: var(--wp--preset--color--neutral-white, #fff);
+				font: inherit;
+			}
+
+			.wpcf7 textarea {
+				height: 140px;
+			}
+		}
+
 	}
 
 	.contenido-pagina-wrapper {
 		display: none;
 	}
 
-	.wpcf7-response-output {
-		background-color: var(--wp--preset--color--neutral-white);
-	}
 }

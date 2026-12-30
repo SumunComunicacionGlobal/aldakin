@@ -1,0 +1,817 @@
+@use '../abstracts/decor';
+
+// Patrones de sección de ALDAKIN (T2 Hub y Home de Figma).
+
+// ---------- Etiqueta de sección (badge-outline) ----------
+// Verde en fondos claros, blanca sobre fondos oscuros.
+:is(p, .wp-block-post-terms).is-style-badge-outline {
+	color: var(--wp--preset--color--primary-80);
+}
+
+.is-style-section-green,
+.is-style-section-navy, .is-style-section-blue,
+.is-style-card-dark,
+.aldakin-cta,
+.aldakin-dossier,
+.aldakin-oscuro,
+.aldakin-contacto--oscuro,
+.site-footer__main {
+	:is(p, .wp-block-post-terms).is-style-badge-outline {
+		color: var(--wp--preset--color--white);
+	}
+}
+
+// ---------- Hero ----------
+.aldakin-hero.wp-block-cover {
+	align-items: flex-start;
+	// El diseño usa fotos claras: texto oscuro.
+	color: var(--wp--preset--color--secondary-100);
+	min-height: 832px;
+	// Hueco para el header superpuesto (88 px) + 72 px del diseño.
+	padding-top: calc(88px + var(--wp--preset--spacing--70));
+	padding-bottom: var(--wp--preset--spacing--80);
+
+	.wp-block-cover__inner-container {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+		width: 100%;
+		max-width: var(--wp--style--global--content-size);
+		margin-inline: auto;
+		color: inherit;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	.aldakin-hero__title {
+		max-width: 910px;
+	}
+
+	.aldakin-hero__lead {
+		max-width: 570px;
+	}
+
+	@media (max-width: 781px) {
+		min-height: 640px;
+	}
+}
+
+// Migas en píldoras (hero).
+.wp-block-breadcrumbs.is-style-pills {
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--10);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		min-height: 30px;
+		padding: 0 var(--wp--preset--spacing--20);
+		border: 1px solid var(--wp--preset--color--primary-80);
+		border-radius: var(--wp--preset--border-radius--1);
+		color: var(--wp--preset--color--primary-80);
+		font-size: var(--wp--preset--font-size--body);
+		letter-spacing: var(--wp--custom--letter-spacing--button);
+		line-height: 1;
+		text-transform: uppercase;
+
+		&::after {
+			display: none;
+		}
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+// ---------- Decoración: Separador «Retícula con cruces» ----------
+// Una fila de «+» con tramos de línea entre ellas y trazos verticales arriba y abajo.
+// Es una máscara (el color sale de background-color, así que el selector de color del bloque
+// la recolorea): verde sobre fondos claros, blanco tenue sobre oscuros.
+// Cada cruz es una «baldosa» de 144,5 px que se repite con mask-repeat: round: el navegador
+// ajusta el ancho de la baldosa para que quepa un número entero de cruces, así que nunca se
+// montan unas sobre otras, a cualquier ancho. Todas las medidas salen del alto (--h), de modo
+// que en móvil la retícula entera se reduce en proporción.
+.wp-block-separator.is-style-grid-plus {
+	@include decor.reticula-cruces;
+	background: var(--aldakin-grid-color, var(--wp--preset--color--primary));
+
+	@media (max-width: 781px) {
+		--h: 90px;
+	}
+}
+
+:is(.is-style-section-green, .is-style-section-navy, .is-style-section-blue, .wp-block-cover, .is-style-card-dark) .wp-block-separator.is-style-grid-plus {
+	--aldakin-grid-color: rgb(255 255 255 / 25%);
+}
+
+// ---------- Datos clave ----------
+.aldakin-datos .wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+}
+
+.sumun-stats,
+.sumun-steps {
+	gap: var(--sumun-gap) !important;
+	margin-block-start: 48px !important;
+}
+
+.sumun-stat,
+.sumun-step {
+	border-top: 1px solid currentColor;
+	padding-top: 16px;
+}
+
+.sumun-stat__value,
+.sumun-step__num {
+	font-weight: 300;
+	line-height: 1;
+	margin: 0 0 12px;
+}
+
+.sumun-process .sumun-step__num {
+	color: var(--wp--preset--color--primary-40);
+}
+
+// ---------- Tarjeta oscura (servicios y casos) ----------
+.wp-block-group.is-style-card-dark {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border-radius: var(--wp--preset--border-radius--1);
+	overflow: hidden;
+
+	> * {
+		margin: 0;
+	}
+
+	> .wp-block-image,
+	> .wp-block-post-featured-image {
+		flex: none;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 223px;
+			object-fit: cover;
+			border-radius: 0;
+		}
+	}
+
+	> .wp-block-group {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+		min-height: 280px;
+		padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--40) calc(var(--wp--preset--spacing--30) + 35px + var(--wp--preset--spacing--10));
+		// «+» abajo a la derecha.
+		background: url("./assets/img/card-plus.svg") right var(--wp--preset--spacing--40) bottom var(--wp--preset--spacing--30) / 35px 35px no-repeat;
+
+		> * {
+			margin: 0;
+		}
+
+		// Con botón «Ver más» la tarjeta no lleva la «+» de la esquina y el botón queda abajo.
+		&:has(.wp-block-post-excerpt__more-link) {
+			padding-bottom: var(--wp--preset--spacing--40);
+			background: none;
+
+			.wp-block-post-excerpt {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+			}
+		}
+	}
+
+	h3,
+	h4,
+	.wp-block-post-title {
+		font-size: var(--wp--preset--font-size--heading-4);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	// Toda la tarjeta es clicable con el enlace del título.
+	:is(h3, h4, .wp-block-post-title) a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	img {
+		transition: transform .4s ease;
+	}
+
+	&:hover img {
+		transform: scale(1.04);
+	}
+}
+
+.aldakin-cards {
+	gap: var(--wp--preset--spacing--30);
+}
+
+.sumun-feature {
+	gap: 64px !important;
+	margin-block-start: 64px !important;
+
+	@media (max-width: 781px) {
+		gap: 32px !important;
+	}
+}
+
+.sumun-feature__num {
+	color: var(--wp--preset--color--primary);
+	font-weight: 500;
+	margin-block-end: 0;
+}
+
+.is-style-sumun-chip {
+	display: inline-block;
+	padding: 6px 12px;
+	border: 1px solid var(--wp--preset--color--primary);
+	border-radius: 999px;
+	color: var(--wp--preset--color--primary);
+}
+
+// ---------- Proceso: pasos ----------
+.aldakin-steps.wp-block-columns {
+	gap: 22px;
+
+	> .wp-block-column {
+		position: relative;
+		padding-top: var(--wp--preset--spacing--10);
+
+		> * {
+			margin: 0;
+			padding-left: var(--wp--preset--spacing--10);
+			padding-right: var(--wp--preset--spacing--10);
+		}
+
+		> :first-child {
+			border-bottom: 2px solid currentColor;
+			font-size: var(--wp--preset--font-size--heading-2);
+			line-height: 1.2;
+			margin-bottom: var(--wp--preset--spacing--20);
+		}
+
+		// Separador vertical con hueco a la altura de la línea del número.
+		+ .wp-block-column::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: -12px;
+			width: 2px;
+			background:
+				linear-gradient(currentColor, currentColor) top / 2px 74px no-repeat,
+				linear-gradient(currentColor, currentColor) bottom / 2px calc(100% - 98px) no-repeat;
+		}
+	}
+
+	@media (max-width: 781px) {
+		> .wp-block-column + .wp-block-column::before {
+			display: none;
+		}
+	}
+}
+
+.aldakin-proceso__diagram img {
+	width: 100%;
+	height: auto;
+}
+
+// ---------- Dossier ----------
+.aldakin-dossier.wp-block-cover {
+	padding-top: var(--wp--preset--spacing--80);
+	padding-bottom: var(--wp--preset--spacing--80);
+
+	.wp-block-columns {
+		align-items: center;
+		gap: var(--wp--preset--spacing--60);
+	}
+}
+
+.aldakin-dossier__media {
+	position: relative;
+	padding: 14px;
+	margin: 0;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: url("./assets/img/dossier-frame.svg") center / 100% 100% no-repeat;
+		pointer-events: none;
+	}
+}
+
+.aldakin-dossier__note {
+	color: var(--wp--preset--color--primary-20);
+	font-weight: 700;
+}
+
+// ---------- FAQ (core/details) ----------
+.wp-block-details.is-style-faq {
+	max-height: none;
+	padding: var(--wp--preset--spacing--20) 0;
+	border-bottom: 1.5px solid var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--secondary-100);
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--20);
+		font-size: var(--wp--preset--font-size--heading-4);
+		line-height: 1.2;
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			content: "";
+			flex: none;
+			width: 38px;
+			height: 38px;
+			background-color: var(--wp--preset--color--primary);
+			mask: url("./assets/img/faq-plus.svg") center / 27px 27px no-repeat;
+			transition: transform .3s ease;
+		}
+	}
+
+	&[open] summary::after {
+		transform: rotate(45deg);
+	}
+
+	> :not(summary) {
+		margin-top: var(--wp--preset--spacing--10);
+		margin-bottom: 0;
+	}
+}
+
+// ---------- Contacto / innovación ----------
+.aldakin-contacto .wp-block-columns {
+	gap: var(--wp--preset--spacing--60);
+}
+
+.aldakin-contacto__sedes {
+	gap: var(--wp--preset--spacing--10);
+
+	:is(p, .wp-block-post-terms).is-style-badge-outline {
+		margin: 0;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+}
+
+.aldakin-form-card {
+	padding: var(--wp--preset--spacing--30);
+	border-radius: var(--wp--preset--border-radius--1);
+	background-color: var(--wp--preset--color--white);
+
+	// La tarjeta blanca vuelve al color de texto oscuro aunque esté en una sección oscura.
+	&:not(.aldakin-form-card--glass) {
+		color: var(--wp--preset--color--foreground);
+
+		a { color: var(--wp--preset--color--primary); }
+	}
+}
+
+// ---------- Secciones a sangre sin huecos entre ellas ----------
+main > .alignfull,
+.wp-block-post-content > .alignfull,
+.wp-site-blocks > main,
+.wp-site-blocks > footer,
+.wp-site-blocks > .wp-block-template-part:last-child {
+	margin-block: 0;
+}
+
+.wp-block-post-content > .alignfull + .alignfull {
+	margin-block-start: 0;
+}
+
+// ---------- Enlaces en píldora (otras sedes) ----------
+ul.aldakin-pills {
+	gap: var(--wp--preset--spacing--10);
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--20);
+		border: 1px solid currentColor;
+		border-radius: var(--wp--preset--border-radius--1);
+		color: var(--wp--preset--color--primary-80);
+		letter-spacing: var(--wp--custom--letter-spacing--button);
+		text-transform: uppercase;
+		text-decoration: none;
+		transition: background-color .2s ease, color .2s ease;
+
+		&:hover {
+			background-color: var(--wp--preset--color--primary-80);
+			color: var(--wp--preset--color--white);
+		}
+	}
+}
+
+// Cifras del hero (mismo trazo que los pasos del proceso).
+.aldakin-hero .aldakin-steps {
+	width: 100%;
+	margin-top: var(--wp--preset--spacing--20);
+}
+
+.aldakin-hero .aldakin-steps > .wp-block-column > :first-child {
+	font-size: var(--wp--preset--font-size--heading-3);
+}
+
+// ---------- Tarjeta de proyecto (patrón sincronizado «Card Proyecto», Figma Card/Project) ----------
+// Imagen de fondo, caja translúcida abajo; toda la tarjeta enlaza a la ficha
+// (el enlace del título se estira sobre la tarjeta). El extracto aparece al
+// pasar el ratón o con el foco; en pantallas táctiles se ve siempre (3 líneas).
+.aldakin-card.wp-block-cover {
+	position: relative;
+	min-height: 520px !important;
+	padding: var(--wp--preset--spacing--10) !important;
+	border-radius: var(--wp--preset--border-radius--1) !important;
+	overflow: hidden;
+
+	> .wp-block-cover__inner-container {
+		width: 100%;
+		max-width: none;
+	}
+
+	.wp-block-cover__image-background {
+		transition: transform .6s ease;
+	}
+
+	&:hover .wp-block-cover__image-background {
+		transform: scale(1.03);
+	}
+}
+
+.aldakin-card__box.wp-block-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+	padding: var(--wp--preset--spacing--10) !important;
+	background-color: rgb(19 31 42 / .8);
+	border: 1px solid var(--wp--preset--color--secondary-40);
+	border-radius: var(--wp--preset--border-radius--05) !important;
+	box-shadow: 0 8px 20px rgb(42 70 94 / .3);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+
+	> * { margin: 0 !important; }
+}
+
+// Si la división y el sector no caben en una línea, el sector baja debajo.
+.aldakin-card__head.wp-block-group {
+	flex-wrap: wrap !important;
+	gap: var(--wp--preset--spacing--05) var(--wp--preset--spacing--10);
+	min-height: 24px;
+	align-items: center;
+
+	> * { margin: 0; }
+}
+
+// División: cuadrado de 10 px con el color de cada línea de servicio.
+.aldakin-card__division.wp-block-post-terms {
+	min-width: 0;
+	white-space: nowrap;
+	font-size: var(--wp--preset--font-size--body);
+	line-height: 1.5;
+
+	a {
+		--division: var(--wp--preset--color--secondary-20);
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		color: inherit;
+		text-decoration: none;
+
+		&::before {
+			content: '';
+			flex-shrink: 0;
+			width: 10px;
+			height: 10px;
+			background-color: var(--division);
+		}
+	}
+
+	.term-ingenieria-electrica { --division: var(--wp--preset--color--secondary-30); }
+	.term-automatizacion-y-robotica { --division: var(--wp--preset--color--tertiary); }
+	.term-mantenimiento-industrial { --division: var(--wp--preset--color--accent-30); }
+	.term-cuadros-electricos { --division: var(--wp--preset--color--accent-80); }
+}
+
+.aldakin-card__sector.wp-block-post-terms {
+	display: block;
+	flex-shrink: 0;
+	max-width: 145px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	letter-spacing: 0;
+	line-height: 22px;
+
+	&::before {
+		display: inline-block;
+		margin-inline-end: 4px;
+		vertical-align: middle;
+	}
+
+	.wp-block-post-terms__separator {
+		white-space: inherit;
+	}
+}
+
+// Contenido: título y extracto con 8 px de margen lateral y 16 abajo.
+.aldakin-card__title,
+.aldakin-card__excerpt {
+	padding-inline: var(--wp--preset--spacing--05);
+}
+
+.aldakin-card__title {
+	line-height: 1.2;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		// Toda la tarjeta es clicable: la caja (con backdrop-filter) es el
+		// contenedor del ::after, así que se estira de sobra y la tarjeta
+		// (overflow: hidden) lo recorta a su tamaño.
+		&::after {
+			content: '';
+			position: absolute;
+			inset: -1000px;
+			z-index: 2;
+		}
+
+		&:focus-visible { outline: none; }
+	}
+}
+
+.aldakin-card:has(.aldakin-card__title a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--primary-50);
+	outline-offset: 3px;
+}
+
+.aldakin-card__excerpt.wp-block-post-excerpt {
+	display: grid;
+	grid-template-rows: 0fr;
+	// El margen negativo anula el hueco entre título y extracto mientras está oculto.
+	margin-top: calc(var(--card-gap, var(--wp--preset--spacing--30)) * -1) !important;
+	padding-bottom: var(--wp--preset--spacing--10);
+	opacity: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	transition: grid-template-rows .3s cubic-bezier(.34, 1.56, .64, 1), margin-top .3s cubic-bezier(.34, 1.56, .64, 1), opacity .3s ease;
+
+	.wp-block-post-excerpt__excerpt {
+		min-height: 0;
+		overflow: hidden;
+		margin: 0;
+	}
+
+	.wp-block-post-excerpt__more-text { display: none; }
+}
+
+.aldakin-card:is(:hover, :focus-within) {
+	.aldakin-card__excerpt.wp-block-post-excerpt {
+		grid-template-rows: 1fr;
+		margin-top: 0 !important;
+		opacity: 1;
+	}
+}
+
+// Táctil: sin hover, el extracto se ve siempre recortado a 3 líneas.
+@media (hover: none), (pointer: coarse) {
+	.aldakin-card .aldakin-card__excerpt.wp-block-post-excerpt {
+		grid-template-rows: 1fr;
+		margin-top: 0 !important;
+		opacity: 1;
+
+		.wp-block-post-excerpt__excerpt {
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+		}
+	}
+}
+
+// ---------- Tarjeta de entrada (patrón sincronizado «Card Blog») ----------
+// Como la Card proyecto: el enlace del título se estira sobre toda la tarjeta; los chips
+// de categoría quedan por encima y siguen siendo enlaces propios.
+.aldakin-card-blog.wp-block-group {
+	position: relative;
+	transition: box-shadow .3s ease;
+
+	.wp-block-post-featured-image {
+		overflow: hidden;
+		border-radius: var(--wp--preset--border-radius--025);
+
+		img { transition: transform .6s ease; }
+	}
+
+	.wp-block-post-terms { z-index: 3; }
+
+	&:is(:hover, :focus-within) {
+		box-shadow: 0 8px 20px rgb(42 70 94 / .15);
+
+		.wp-block-post-featured-image img { transform: scale(1.03); }
+		.aldakin-card-blog__title { color: var(--wp--preset--color--primary) !important; }
+	}
+}
+
+.aldakin-card-blog__title {
+	transition: color .3s ease;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 2;
+		}
+
+		&:focus-visible { outline: none; }
+	}
+}
+
+.aldakin-card-blog:has(.aldakin-card-blog__title a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--primary-50);
+	outline-offset: 3px;
+}
+
+// Móvil: extracto de la Card Blog limitado a 3 líneas.
+@media (max-width: 781px) {
+	.aldakin-card-blog .wp-block-post-excerpt__excerpt {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aldakin-card-blog,
+	.aldakin-card-blog .wp-block-post-featured-image img,
+	.aldakin-card-blog__title {
+		transition: none;
+	}
+}
+
+// ---------- Tarjeta de servicio (patrón sincronizado «Card Servicio», Figma 5139-33134 / hover 5139-21186) ----------
+// Reutiliza la Card proyecto (.aldakin-card): enlace del título estirado a toda la tarjeta,
+// extracto que se despliega con hover/foco y visible en táctil. Aquí no hay caja: título y
+// extracto van directamente sobre la imagen, con el degradado del Cover encima.
+// Hover/foco: el degradado se aclara (70 % → 60 %), sale el extracto y el botón «+» gira y
+// pasa a verde con una flecha (como el estado hover de Button/Icon).
+.aldakin-card.aldakin-card--servicio.wp-block-cover {
+	--card-gap: var(--wp--preset--spacing--10);
+	min-height: 440px !important;
+	padding: var(--wp--preset--spacing--20) !important;
+	color: var(--wp--preset--color--white);
+
+	> .wp-block-cover__background {
+		transition: opacity .3s ease-out;
+	}
+
+	&:is(:hover, :focus-within) > .wp-block-cover__background {
+		opacity: .6;
+	}
+
+	// Estático: el botón y el enlace estirado se posicionan respecto a la tarjeta.
+	> .wp-block-cover__inner-container {
+		position: static;
+		display: flex;
+		flex-direction: column;
+		gap: var(--card-gap);
+
+		> * { margin: 0; }
+	}
+
+	.aldakin-card__title {
+		padding-inline: 0;
+		color: inherit;
+		line-height: 1.2;
+	}
+
+	.aldakin-card__excerpt.wp-block-post-excerpt {
+		padding: 0;
+		font-size: var(--wp--preset--font-size--body);
+	}
+}
+
+// Botón redondo de la cabecera (bloque Icono): decorativo, el clic lo recoge el enlace de la tarjeta.
+.aldakin-card__btn.wp-block-icon {
+	position: absolute;
+	top: var(--wp--preset--spacing--20);
+	right: var(--wp--preset--spacing--20);
+	z-index: 1;
+	width: 56px;
+	height: 56px;
+	margin: 0 !important;
+	pointer-events: none;
+
+	svg {
+		display: block;
+		box-sizing: border-box;
+		width: 56px !important;
+		height: 56px !important;
+		padding: 8px !important;
+		border-radius: 999px !important;
+		background-color: var(--wp--preset--color--secondary-10) !important;
+		color: var(--wp--preset--color--secondary-70) !important;
+		transition: transform .3s ease-out, background-color .3s ease-out, color .2s ease-out;
+
+		// El icono del theme trae el verde fijo en los trazos.
+		path { fill: currentColor; }
+	}
+
+	// Flecha del estado hover (se superpone al «+», que se desvanece).
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		width: 40px;
+		height: 40px;
+		background-color: var(--wp--preset--color--white);
+		mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+		opacity: 0;
+		transition: opacity .2s ease-out .1s;
+	}
+}
+
+.aldakin-card:is(:hover, :focus-within) .aldakin-card__btn.wp-block-icon {
+	svg {
+		transform: rotate(-90deg);
+		background-color: var(--wp--preset--color--primary-80) !important;
+		color: transparent !important;
+	}
+
+	&::after { opacity: 1; }
+}
+
+// ---------- Servicios en borrador (inc/smn_draft-cards.php) ----------
+// La tarjeta se muestra sin enlace y sin «+»/botón. La Card Servicio mantiene la animación
+// de hover (degradado, extracto que se despliega, zoom) con :hover sobre la tarjeta, ya que
+// sin enlace no hay foco; en táctil el extracto se ve siempre (regla general de .aldakin-card).
+.wp-block-post.status-draft {
+	.aldakin-card__btn { display: none; }
+
+	.wp-block-group.is-style-card-dark {
+		> .wp-block-group {
+			padding-bottom: var(--wp--preset--spacing--40);
+			background: none;
+		}
+
+		img { transform: none !important; }
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aldakin-card .wp-block-cover__image-background,
+	.aldakin-card__excerpt.wp-block-post-excerpt,
+	.aldakin-card > .wp-block-cover__background,
+	.aldakin-card__btn.wp-block-icon svg,
+	.aldakin-card__btn.wp-block-icon::after {
+		transition: none;
+	}
+}

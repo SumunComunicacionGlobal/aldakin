@@ -10,65 +10,11 @@
         }
     }
 
-    .slick-next, .slick-prev {
-        top: calc(100% + 1rem);
-        color: var(--wp--preset--color--neutral-white);
-        width: 3.5rem;
-        height: 3.5rem;
-        z-index: 2;
-
-        &::before {
-            content: url("assets/icons-collection/arrow-right.svg");
-            width: 3.5rem;
-            height: 3.5rem;
-            display: flex;
-            border: 1px solid;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-        }
-
-        &:hover {
-            color: var(--wp--preset--color--neutral-white);
-        }
-    }
-
-    .slick-next {
-        @media ($below-mobile-xs) {
-            right: 0;
-        } 
-    }
-    .slick-prev {
-        @media ($below-mobile-xs) {
-            left: 0;
-        } 
-    }
-
-    .slick-prev::before {
-        rotate: 180deg;
-    }
-
-    .slick-dots li button:before {
-        color: var(--wp--preset--color--neutral-white);
-        font-size: 1rem;
-        
-    }
-
-    .slick-dots li.slick-active button:before {
-        color: var(--wp--preset--color--neutral-white);
-    }
+    // Flechas y puntos: navegación común .aldakin-slick__nav (más abajo).
 }
 
-.slick-dotted.slick-slider {
-    margin-bottom: var(--wp--preset--spacing--60) !important;
-}
-.slick-dots {
-    bottom: calc( var(--wp--preset--spacing--60) * -1) !important;
-}
+// Los puntos van en .aldakin-slick__nav, fuera del carrusel: sin margen extra.
 
-.wp-block-cb-carousel .slick-next:before, .wp-block-cb-carousel .slick-prev:before {
-    color: var(--wp--preset--color--neutral-white);
-}
 
 .slick-slider {
     
@@ -127,5 +73,159 @@
             }
 
         }
+    }
+}
+
+// ---------- Query Loop en cuadrícula → carrusel slick (páginas) ----------
+// La clase la añade inc/smn_post-carousel.php; sin JS se queda la rejilla.
+.wp-block-post-template.aldakin-slick.slick-initialized {
+    display: block;
+    margin-inline: 0;
+
+    .slick-list {
+        margin-inline: calc(var(--wp--preset--spacing--30) / -2);
+        overflow: hidden;
+    }
+
+    .slick-track {
+        display: flex;
+    }
+
+    .slick-slide {
+        height: auto;
+        margin: 0;
+        padding-inline: calc(var(--wp--preset--spacing--30) / 2);
+
+        > * {
+            height: 100%;
+        }
+    }
+
+    // Mientras se arrastra no se dispara el hover de las tarjetas.
+    &.is-dragging .aldakin-card__excerpt {
+        transition: none;
+    }
+}
+
+// Navegación (Figma casos de éxito, capa Pagination): fila de 56px con la línea de
+// «Cruces en los extremos» detrás y las dos flechas redondas centradas encima.
+// Si hay puntos, van en su propia fila por encima de las flechas.
+.aldakin-slick__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--wp--preset--spacing--20);
+    margin-top: var(--wp--preset--spacing--40);
+
+    &[hidden] {
+        display: none;
+    }
+
+    .slick-dots {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: auto;
+        margin: 0;
+
+        li {
+            width: auto;
+            height: auto;
+            margin: 0;
+        }
+
+        button {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border-radius: 50%;
+            background: var(--wp--preset--color--primary-30);
+            transition: background-color .2s ease;
+
+            &::before {
+                content: none;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--wp--preset--color--primary);
+                outline-offset: 2px;
+            }
+        }
+
+        .slick-active button {
+            background: var(--wp--preset--color--primary);
+        }
+    }
+}
+
+.aldakin-slick__arrows {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    height: 56px;
+
+    &::before {
+        $p: url("./assets/img/divider-plus.svg");
+        $masks:
+            $p 0 center / 24px 24px no-repeat,
+            $p 100% center / 24px 24px no-repeat,
+            linear-gradient(#000, #000) center / calc(100% - 80px) 2px no-repeat;
+        content: '';
+        position: absolute;
+        inset: 50% 0 auto;
+        height: 24px;
+        translate: 0 -50%;
+        background: var(--wp--preset--color--secondary-30);
+        -webkit-mask: $masks;
+        mask: $masks;
+        pointer-events: none;
+    }
+}
+
+.aldakin-slick__arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--wp--preset--color--primary);
+    color: var(--wp--preset--color--white);
+    cursor: pointer;
+    transition: background-color .2s ease;
+
+    &::before {
+        content: '';
+        flex: none;
+        width: 40px;
+        height: 40px;
+        background: currentColor;
+        mask: url("assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+    }
+
+    &--prev::before {
+        rotate: 180deg;
+    }
+
+    &:hover:not(.slick-disabled) {
+        background: var(--wp--preset--color--primary-80);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--wp--preset--color--primary);
+        outline-offset: 3px;
+    }
+
+    // En un extremo, el botón que no lleva a ningún sitio pasa al verde claro.
+    &.slick-disabled {
+        background: var(--wp--preset--color--primary-30);
+        cursor: default;
     }
 }

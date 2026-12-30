@@ -1,0 +1,189 @@
+@use '../abstracts/mixins' as *;
+
+// Footer ALDAKIN: fondo degradado verde, 4 columnas y fila legal.
+
+.site-footer__main.wp-block-cover {
+	padding: var(--wp--preset--spacing--70) var(--wp--custom--layout--padding) var(--wp--preset--spacing--30);
+	min-height: 0;
+	align-items: stretch;
+	color: var(--wp--preset--color--white);
+
+	.wp-block-cover__inner-container {
+		padding-left: 0;
+		padding-right: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--50);
+
+		> * {
+			width: 100%;
+			max-width: var(--wp--style--global--content-size);
+		}
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+.site-footer__columns {
+	gap: var(--wp--preset--spacing--60);
+
+	@media ($below-tablet) {
+		flex-wrap: wrap !important;
+	}
+}
+
+.site-footer__brand {
+	flex: none;
+	gap: var(--wp--preset--spacing--10);
+	max-width: 260px;
+
+	figure {
+		margin: 0;
+	}
+}
+
+.site-footer__nav {
+	flex: 1 1 auto;
+	gap: 48px;
+
+	@media ($below-tablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+.site-footer__col {
+	gap: 12px;
+	color: var(--wp--preset--color--neutral-20);
+
+	p {
+		margin: 0;
+	}
+}
+
+// Título de columna con marcador «+»
+.site-footer__title {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--05);
+	color: var(--wp--preset--color--primary-40);
+	line-height: 1;
+
+	&::before {
+		content: '';
+		flex: none;
+		width: 21px;
+		height: 21px;
+		background: url(./assets/img/marker-plus.svg) center / contain no-repeat;
+	}
+}
+
+.site-footer__legal {
+	padding-top: var(--wp--preset--spacing--20);
+	border-top: 1px solid var(--wp--preset--color--white);
+	line-height: 16px;
+
+	p {
+		margin: 0;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	.site-footer__legal-menu {
+		gap: 0;
+		font-size: var(--wp--preset--font-size--caption);
+		letter-spacing: normal;
+		text-transform: none;
+
+		.wp-block-navigation-item:not(:first-child)::before {
+			content: '·';
+			padding: 0 0.35em;
+		}
+	}
+}
+
+// CTA final (patrón aldakin/cta-final)
+.aldakin-cta {
+	position: relative;
+	overflow: hidden;
+	padding-top: var(--wp--preset--spacing--80);
+	padding-bottom: var(--wp--preset--spacing--80);
+	background-image: url(./assets/img/cta-grid.svg);
+	background-repeat: no-repeat;
+	background-position: right 37px top 85px;
+
+	> * {
+		position: relative;
+	}
+
+	h2 {
+		max-width: 1000px;
+		margin-top: var(--wp--preset--spacing--20);
+	}
+
+	.aldakin-cta__lead {
+		max-width: 640px;
+		margin-top: var(--wp--preset--spacing--20);
+	}
+
+	.wp-block-buttons {
+		margin-top: var(--wp--preset--spacing--40);
+		gap: var(--wp--preset--spacing--10);
+	}
+
+	@media ($below-tablet) {
+		background-size: 80% auto;
+		background-position: right -20% bottom -10%;
+	}
+}
+
+// Brazo robot decorativo (Figma 5177-10509). Va como pseudo-elemento del footer
+// principal: anclado abajo a la derecha, por detrás de los textos y sobresaliendo
+// por arriba sobre la sección anterior. Escala con el ancho (diseño a 1440 px).
+// La caja termina en el borde derecho e inferior del footer y la imagen se recorta
+// dentro (background), así no crea scroll horizontal ni espacio extra abajo.
+.site-footer__main.wp-block-cover {
+	--robot: min(1078px, 74.86vw);
+	position: relative;
+	z-index: 1;
+	overflow: visible;
+
+	&::after {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		right: 0;
+		bottom: 0;
+		width: calc(var(--robot) * 0.7842);
+		height: calc(var(--robot) * 0.9012);
+		background: url(./assets/img/robot-arm.webp) left top / var(--robot) var(--robot) no-repeat;
+		pointer-events: none;
+	}
+
+	.wp-block-cover__inner-container {
+		position: relative;
+		z-index: 2;
+	}
+
+	@media ($below-mobile) {
+		&::after {
+			display: none;
+		}
+	}
+}
+
+// CTA del footer (#contacto): el titular «display» se ajusta al ancho de su columna
+// para que la palabra más larga («responsabilidad») no se parta.
+#contacto .wp-block-column:has(> p.has-display-font-size) {
+	container-type: inline-size;
+
+	> p.has-display-font-size {
+		font-size: min(var(--wp--preset--font-size--display), 14.5cqi) !important;
+	}
+}

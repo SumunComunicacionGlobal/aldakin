@@ -1,8 +1,4 @@
-.is-style-card {
-    padding: var(--wp--preset--spacing--20);
-    border: 1px solid var(--wp--preset--color--neutral-30);
-    border-radius: var(--wp--preset--border-radius--1);
-}
+// .is-style-card → sass/components/_sections.scss
 
 .card-arrow {
 
@@ -61,6 +57,7 @@
         }
     }
 
+
     .wp-block-post-title {
         position: absolute;
         bottom: 0;
@@ -80,6 +77,57 @@
     a {
         text-decoration: none;
     }
+}
+
+.sumun-cards {
+	gap: var(--sumun-gap) !important;
+}
+
+.sumun-card {
+	height: 100%;
+	overflow: hidden;
+
+	.wp-block-image,
+	.wp-block-post-featured-image {
+		margin: 0;
+	}
+
+	img {
+		width: 100%;
+		height: auto;
+		// aspect-ratio: 16 / 10;
+		object-fit: cover;
+		display: block;
+	}
+
+	&.is-numbered {
+		background: transparent;
+		border-top: 1px solid currentColor;
+		border-radius: 0;
+
+		.sumun-card__body {
+			padding: 16px 0 0;
+		}
+	}
+}
+
+.sumun-card__body {
+	padding: 24px;
+
+	> * + * {
+		margin-block-start: 12px;
+	}
+}
+
+.sumun-card__num {
+	color: var(--wp--preset--color--primary);
+	font-weight: 300;
+	line-height: 1;
+}
+
+.sumun-panel {
+	padding: 24px 32px;
+	margin-block-start: 48px !important;
 }
 
 

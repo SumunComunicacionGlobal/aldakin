@@ -1,0 +1,470 @@
+// Plantilla T4 · Ficha de proyecto (Figma 4661:9141).
+// Componentes reutilizables por todas las fichas: hero oscuro con cifras, equipo, reto,
+// solución, resultados, vídeo, testimonio, preguntas, ficha técnica y otros proyectos.
+// Los colores de fondo/texto de cada sección se eligen en el bloque (paleta del tema);
+// aquí va el espaciado y lo que el editor no puede expresar.
+
+// ---------- Sección genérica (96 px arriba/abajo, como las variaciones de sección) ----------
+:where(.wp-block-group.aldakin-seccion) {
+	padding-top: var(--wp--preset--spacing--80);
+	padding-bottom: var(--wp--preset--spacing--80);
+}
+
+.aldakin-seccion {
+	> .aldakin-titulo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+
+		> * { margin: 0; }
+
+		> :is(h2, p:not(.is-style-chip)) { max-width: 760px; }
+	}
+
+	> .aldakin-titulo + * { margin-top: var(--wp--preset--spacing--60); }
+
+	// La retícula decorativa, en blanco tenue sobre los fondos de color.
+	&.has-white-color .wp-block-separator.is-style-grid-plus {
+		--aldakin-grid-color: rgb(255 255 255 / 25%);
+	}
+}
+
+// ---------- Separador «Cruces en los extremos» ----------
+// Línea de 2px con una «+» de 31px en cada extremo (Figma: 03 · Perfiles, 08 · Testimonio).
+// Es una máscara: el color sale de Color › Fondo del bloque.
+.wp-block-separator.is-style-ends-plus:not(.is-style-wide):not(.is-style-dots) {
+	$p: url("./assets/img/divider-plus.svg");
+	$masks:
+		$p 0 center / 31px 31px no-repeat,
+		$p 100% center / 31px 31px no-repeat,
+		linear-gradient(#000, #000) center / calc(100% - 102px) 2px no-repeat;
+	width: 100%;
+	height: 31px;
+	margin-block: 0;
+	border: 0;
+	opacity: 1;
+	background: var(--wp--preset--color--primary);
+	-webkit-mask: $masks;
+	mask: $masks;
+}
+
+// ---------- Cifras (hero, resultados) y pasos (solución) ----------
+// Columnas con trazo superior de 2px, cifra grande y texto.
+.wp-block-columns.aldakin-trazos {
+	gap: var(--wp--preset--spacing--20);
+	margin-bottom: 0;
+
+	> .wp-block-column {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding-top: var(--wp--preset--spacing--10);
+		border-top: 2px solid var(--aldakin-trazo-linea, currentColor);
+
+		> * { margin: 0; }
+
+		> :first-child {
+			color: var(--aldakin-trazo-cifra, inherit);
+			font-family: var(--wp--preset--font-family--font-display);
+			font-size: var(--wp--preset--font-size--display);
+			font-weight: 400;
+			line-height: 1;
+			// Cifras cortas en una línea; si el texto es largo, parte en varias líneas sin invadir la columna vecina.
+			overflow-wrap: anywhere;
+			text-wrap: balance;
+		}
+	}
+
+	// Unidad pequeña junto a la cifra («kg»).
+	.aldakin-trazos__unidad {
+		font-family: var(--wp--preset--font-family--font-main);
+		font-size: .6em;
+		line-height: 1.2;
+	}
+
+	// Acento naranja sobre fondo claro (resultados).
+	&.is-acento {
+		--aldakin-trazo-linea: var(--wp--preset--color--tertiary-50);
+		--aldakin-trazo-cifra: var(--wp--preset--color--tertiary);
+
+		.aldakin-trazos__unidad { font-size: .4em; }
+
+		> .wp-block-column > :nth-child(2) {
+			color: var(--wp--preset--color--secondary-100);
+			font-size: var(--wp--preset--font-size--heading-4);
+			line-height: 1.2;
+		}
+	}
+
+	// Pasos numerados (solución): «Paso 1» en H3 y trazo naranja.
+	&.is-pasos {
+		--aldakin-trazo-linea: var(--wp--preset--color--tertiary-50);
+
+		> .wp-block-column > :first-child {
+			font-family: inherit;
+			font-size: var(--wp--preset--font-size--heading-3);
+			font-weight: 400;
+			line-height: 1.2;
+		}
+	}
+
+	@media (max-width: 781px) {
+		> .wp-block-column > :first-child { white-space: normal; }
+	}
+}
+
+// ---------- Hero de proyecto (sobre aldakin-hero--dark) ----------
+.aldakin-hero--proyecto {
+	// Figma: 832px de alto con el header (88px abajo).
+	&.aldakin-hero.wp-block-cover { padding-bottom: 88px; }
+
+	.aldakin-hero__etiquetas {
+		gap: var(--wp--preset--spacing--05);
+
+		> p { margin: 0; }
+	}
+
+	.aldakin-trazos {
+		width: 100%;
+		max-width: 1000px;
+		color: var(--wp--preset--color--white);
+
+		> .wp-block-column > :nth-child(2) { font-size: var(--wp--preset--font-size--body); }
+	}
+}
+
+// ---------- Equipo ----------
+.aldakin-equipo {
+	> .wp-block-separator { margin-bottom: var(--wp--preset--spacing--60); }
+
+	.aldakin-equipo__rejilla {
+		gap: var(--wp--preset--spacing--60);
+	}
+
+	.aldakin-perfil {
+		gap: var(--wp--preset--spacing--20);
+		align-items: flex-start;
+		flex-wrap: nowrap;
+
+		> .wp-block-image {
+			flex: none;
+			width: 140px;
+			margin: 0;
+
+			img {
+				width: 140px;
+				height: 176px;
+				object-fit: cover;
+				border-radius: var(--wp--preset--border-radius--1);
+				background: var(--wp--preset--color--secondary-90);
+			}
+		}
+
+		.aldakin-perfil__texto {
+			display: flex;
+			flex-direction: column;
+			gap: var(--wp--preset--spacing--05);
+			min-width: 0;
+
+			> * { margin: 0; }
+
+			> :is(h3, h4) {
+				color: var(--wp--preset--color--secondary-100);
+				font-size: var(--wp--preset--font-size--heading-5);
+				font-weight: 700;
+				line-height: 1.5;
+			}
+
+			> p {
+				color: var(--wp--preset--color--neutral-80);
+				font-size: .9375rem;
+				line-height: 1.5;
+			}
+		}
+	}
+
+	@media (max-width: 1100px) {
+		.aldakin-equipo__rejilla { grid-template-columns: 1fr !important; }
+	}
+}
+
+// ---------- Reto ----------
+.aldakin-reto {
+	> .wp-block-separator.is-style-grid-plus { margin-bottom: var(--wp--preset--spacing--60); }
+
+	> .wp-block-columns {
+		gap: var(--wp--preset--spacing--60);
+		margin: 0;
+	}
+
+	.aldakin-titulo + * { margin-top: var(--wp--preset--spacing--10); }
+
+	.aldakin-reto__texto {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+
+		> * { margin: 0; }
+	}
+}
+
+// ---------- Solución (fondo gris azulado con textura) ----------
+.aldakin-solucion {
+	background:
+		url("./assets/img/textura-degradado.jpg") center / cover no-repeat,
+		var(--wp--preset--color--primary-80);
+	background-blend-mode: multiply;
+	color: var(--wp--preset--color--white);
+
+	.aldakin-titulo > p:not(.is-style-chip) { max-width: 520px; }
+
+	// Pasos: hasta 4 en una fila a 1440 (la rejilla del bloque pide 300px de mínimo y con 4 no caben).
+	.is-style-lined-group.is-layout-grid {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	}
+}
+
+// ---------- Resultados: nota destacada ----------
+.aldakin-nota-acento {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--60);
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+	border-radius: var(--wp--preset--border-radius--1);
+
+	> * {
+		max-width: 837px;
+		margin: 0;
+	}
+
+	&::after {
+		content: "";
+		flex: none;
+		width: 35px;
+		height: 35px;
+		background: url("./assets/img/card-plus.svg") center / contain no-repeat;
+	}
+}
+
+// ---------- Vídeo enmarcado con nota de acento ----------
+.aldakin-video-marco--acento {
+	margin-top: 0;
+
+	// Figma: 40px entre el título y el marco del vídeo.
+	.aldakin-seccion > .aldakin-titulo + & { margin-top: 40px; }
+
+	.wp-block-cover.is-style-framed {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 632px;
+		border-radius: 0;
+	}
+
+	.wp-block-cover__background,
+	.wp-block-cover__image-background { border-radius: 0; }
+
+	.aldakin-video__marca {
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+		transform: translateY(-80px);
+	}
+
+	// Botón de reproducir (decorativo hasta que se ponga el vídeo): círculo y triángulo
+	// en un solo ::after, porque el ::before dibuja el marco con esquinas.
+	.wp-block-cover::after {
+		--play: var(--wp--preset--color--white);
+
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		z-index: 2;
+		width: 96px;
+		height: 96px;
+		border-radius: 50%;
+		background:
+			linear-gradient(to top right, var(--play) 50%, transparent 50%) 40px 35px / 22px 13px no-repeat,
+			linear-gradient(to bottom right, var(--play) 50%, transparent 50%) 40px 48px / 22px 13px no-repeat,
+			var(--wp--preset--color--tertiary);
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+	}
+
+	.aldakin-video__nota {
+		padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) 60px;
+		background-color: var(--wp--preset--color--tertiary);
+		font-size: var(--wp--preset--font-size--body);
+	}
+}
+
+// ---------- Testimonio ----------
+.aldakin-testimonio {
+	padding-top: 56px;
+	padding-bottom: 56px;
+
+	.aldakin-testimonio__marco {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--wp--preset--spacing--60);
+		max-width: 1300px;
+		margin-inline: auto;
+
+		> * { margin: 0; }
+
+		// Líneas verticales que cierran el marco entre las cruces.
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50px;
+			bottom: 50px;
+			width: 2px;
+			background: var(--aldakin-testimonio-linea, rgb(255 255 255 / 40%));
+		}
+
+		&::before { left: 15px; }
+		&::after { right: 15px; }
+	}
+
+	.wp-block-separator.is-style-ends-plus {
+		background: var(--aldakin-testimonio-linea, rgb(255 255 255 / 40%));
+	}
+
+	.wp-block-quote {
+		max-width: 794px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+
+		p {
+			margin: 0;
+			font-size: var(--wp--preset--font-size--heading-2);
+			font-style: normal;
+			line-height: 1.2;
+			text-align: left;
+		}
+
+		// En el sincronizado «Testimonio de proyecto» el autor es un párrafo (las citas
+		// de core/quote no admiten anulaciones por página): mismo aspecto que <cite>.
+		:is(cite, p.aldakin-testimonio__autor) {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: var(--wp--preset--spacing--05);
+			margin-top: var(--wp--preset--spacing--60);
+			font-size: var(--wp--preset--font-size--big);
+			font-style: normal;
+			line-height: 1.5;
+
+			&::before {
+				content: "";
+				flex: none;
+				width: 21px;
+				height: 21px;
+				background-color: currentColor;
+				mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+			}
+		}
+	}
+
+	.wp-block-quote p.aldakin-testimonio__autor {
+		font-size: var(--wp--preset--font-size--big);
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	@media (max-width: 781px) {
+		.aldakin-testimonio__marco::before,
+		.aldakin-testimonio__marco::after { display: none; }
+	}
+}
+
+// ---------- Ficha técnica en dos columnas ----------
+.aldakin-ficha {
+	> .wp-block-columns {
+		gap: var(--wp--preset--spacing--60);
+		margin-bottom: 0;
+	}
+}
+
+body.single-proyecto {
+
+	.wp-block-table {
+		margin: 0;
+		overflow: visible;
+
+		table {
+			width: 100%;
+			min-width: 0;
+			border-collapse: collapse;
+			border-radius: 0;
+		}
+
+		:is(th, td) { border-radius: 0 !important; }
+
+		tr { border-bottom: 1px solid var(--wp--preset--color--secondary-20); }
+
+		th,
+		td {
+			padding: var(--wp--preset--spacing--10) 0;
+			border: 0;
+			text-align: left;
+			vertical-align: top;
+		}
+
+		th {
+			width: 20px;
+			padding-top: calc(var(--wp--preset--spacing--10) + 6px);
+			padding-right: var(--wp--preset--spacing--30);
+			color: var(--wp--preset--color--primary);
+			font-size: var(--wp--preset--font-size--caption);
+			letter-spacing: .1em;
+			line-height: 1.5;
+			text-transform: uppercase;
+			font-weight: 400;
+
+			// &::before {
+			// 	content: "";
+			// 	display: inline-block;
+			// 	width: 24px;
+			// 	height: 13px;
+			// 	margin-right: var(--wp--preset--spacing--05);
+			// 	vertical-align: -2px;
+			// 	background-color: currentColor;
+			// 	mask: url("./assets/img/arrow-caption.svg") center / contain no-repeat;
+			// }
+		}
+
+		td {
+			white-space: normal;
+			overflow-wrap: anywhere;
+			color: var(--wp--preset--color--secondary-100);
+			font-size: var(--wp--preset--font-size--big);
+			line-height: 1.5;
+		}
+	}
+
+	@media (max-width: 781px) {
+		.wp-block-table th { width: 40%; }
+	}
+}
+
+// ---------- Campos vacíos de los patrones sincronizados ----------
+// Una anulación vacía (etiqueta, cifra de la banda, texto de métrica) no deja hueco.
+.aldakin-hero__etiquetas > p:empty,
+.aldakin-banda-24h > p:empty,
+.aldakin-trazos p:empty {
+	display: none;
+}
+
+// Si las tres métricas de la cabecera están vacías, no se muestran los filetes.
+.wp-block-columns.aldakin-trazos:not(:has(p:not(:empty))) {
+	display: none;
+}

@@ -1,5 +1,12 @@
 @use '../abstracts/mixins' as *;
 
+:root {
+	--sumun-pad-y: clamp(56px, 6.7vw, 96px);
+	--sumun-gap: var(--wp--custom--layout--gap, 32px);
+	--sumun-line: var(--wp--preset--color--neutral-20, #dbdddf);
+	--sumun-radius: var(--wp--preset--border-radius--1, 16px);
+}
+
 a.stretched-link, .stretched-link > a {
     position: initial !important;
 

@@ -1,0 +1,111 @@
+// Botones con icono del diseño ALDAKIN (Button/Solid-Icon y Button/Outline-Icon).
+// El icono se pinta con máscara para heredar el color del texto.
+
+$icons: (
+	'icon-plus': 'plus',
+	'icon-arrow': 'arrow-right',
+	'outline-icon-plus': 'plus',
+);
+
+@each $style, $icon in $icons {
+	.wp-block-button.is-style-#{$style} .wp-block-button__link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--wp--preset--spacing--05);
+		padding-left: var(--wp--preset--spacing--30);
+		padding-right: var(--wp--preset--spacing--20);
+
+		&::after {
+			content: '';
+			flex: none;
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url(./assets/icons-collection/#{$icon}.svg) center / contain no-repeat;
+			transition: transform 0.3s ease;
+		}
+
+		&:hover::after {
+			transform: rotate(90deg);
+		}
+	}
+}
+
+.wp-block-button.is-style-icon-arrow .wp-block-button__link:hover::after {
+	transform: translateX(4px);
+}
+
+.wp-block-button.is-style-outline-icon-plus .wp-block-button__link {
+	background-color: transparent;
+	border: 1px solid currentColor;
+	color: inherit;
+
+	&:hover {
+		background-color: rgb(255 255 255 / 15%);
+		color: inherit;
+	}
+}
+
+// Etiqueta con contorno («Contacta con nosotros»)
+// También para el bloque Términos (categoría del post).
+// :is(p, .wp-block-post-terms).is-style-badge-outline {
+// 	display: inline-block;
+// 	width: fit-content;
+// 	padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--20);
+// 	border: 1px solid currentColor;
+// 	border-radius: var(--wp--preset--border-radius--1);
+// 	letter-spacing: var(--wp--custom--letter-spacing--button);
+// 	text-transform: uppercase;
+// 	line-height: 1.5;
+
+// 	a {
+// 		color: inherit;
+// 		text-decoration: none;
+// 	}
+// }
+
+// ---------- Contorno con flecha abajo (Figma 5139-33709, menú de anclas de Innovación) ----------
+// Píldora de contorno verde más baja que el botón normal, con la flecha hacia abajo:
+// para enlaces a anclas de la misma página. Hover: fondo verde muy claro y la flecha baja.
+.wp-block-button.is-style-outline-icon-arrow-down .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--10);
+	padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--10) var(--wp--preset--spacing--05) var(--wp--preset--spacing--30);
+	background-color: transparent;
+	border: 1px solid currentColor;
+	color: var(--wp--preset--color--primary-80);
+
+	&::after {
+		content: '';
+		flex: none;
+		width: 24px;
+		height: 24px;
+		background-color: currentColor;
+		mask: url(./assets/icons-collection/arrow-down.svg) center / contain no-repeat;
+		transition: transform .3s ease;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--wp--preset--color--primary-10);
+		color: var(--wp--preset--color--primary-80);
+
+		&::after { transform: translateY(4px); }
+	}
+}
+
+:is(.is-style-section-green, .is-style-section-navy, .is-style-section-blue) .wp-block-button.is-style-outline-icon-arrow-down .wp-block-button__link {
+	color: var(--wp--preset--color--white);
+
+	&:hover,
+	&:focus-visible {
+		background-color: rgb(255 255 255 / 15%);
+		color: var(--wp--preset--color--white);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button.is-style-outline-icon-arrow-down .wp-block-button__link::after { transition: none; }
+}

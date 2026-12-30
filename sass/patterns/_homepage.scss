@@ -25,6 +25,19 @@ main {
 	}
 }
 
+@property --reveal-progress {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 0%;
+}
+
+@keyframes reveal-text {
+
+    to {
+        --reveal-progress: 100%;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
   
@@ -33,20 +46,19 @@ main {
             animation-timeline: view();
             transform-origin: center; /* Ajusta el punto de origen según tus necesidades */
         }
+    }
 
-        p.scroll--reveal-text {
-            animation: text steps(var(--n, 100)) both;
+    @supports (animation-timeline: view()) and (animation-range: entry 100% cover 80%) and (background-clip: text) and (-webkit-text-fill-color: transparent) {
+
+        p.scroll--reveal-text.is-reveal-ready {
+            animation: reveal-text linear both;
             animation-timeline: view();
             animation-range: entry 100% cover 80%;
         
-            span {
-                color: transparent;
-                background: 
-                /* highlight text */
-                linear-gradient(90deg, var(--wp--preset--color--background) 0 0) 
-                    0/ calc(var(--k)*1ch) no-repeat text
-                /* faded text */
-                var(--wp--preset--color--primary);
+            > .reveal-text-content {
+                -webkit-text-fill-color: transparent;
+                background: linear-gradient(90deg, currentcolor 0 0)
+                    0 / var(--reveal-progress) 100% no-repeat text var(--wp--preset--color--neutral-40);
             }
         }
     }

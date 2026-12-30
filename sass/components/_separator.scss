@@ -1,0 +1,67 @@
+hr {
+    color: var(--wp--preset--color--primary);
+
+    .hero & {
+        background-color: var(--wp--preset--color--primary);
+    }
+}
+
+.wp-block-separator {
+    border-bottom-width: 1px;
+    margin-block-start: var(--wp--preset--spacing--50);
+    margin-block-end: var(--wp--preset--spacing--50);
+
+    // Variante ancha: línea verde a todo el ancho con «+» en los extremos (divisor decorativo del diseño).
+    &.is-style-wide {
+        height: 36px;
+        border: 0;
+        opacity: 1;
+        background:
+            url("./assets/img/divider-plus.svg") 0 center / 36px 36px no-repeat,
+            url("./assets/img/divider-plus.svg") 100% center / 36px 36px no-repeat,
+            linear-gradient(var(--wp--preset--color--primary-30), var(--wp--preset--color--primary-30)) center / calc(100% - 96px) 2px no-repeat;
+    }
+
+    // Variante «Ancho con cruces»: «+» repartidas a lo largo de la línea.
+    // Core fija 100px de ancho a los separadores que no son «wide»/«dots»: se anula con más especificidad.
+    &.is-style-wide-plus:not(.is-style-wide):not(.is-style-dots) {
+        width: 100%;
+        $plus: url("./assets/img/divider-plus.svg");
+        height: 36px;
+        border: 0;
+        opacity: 1;
+        background:
+            $plus 0 center / 36px 36px no-repeat,
+            $plus 20% center / 36px 36px no-repeat,
+            $plus 40% center / 36px 36px no-repeat,
+            $plus 60% center / 36px 36px no-repeat,
+            $plus 80% center / 36px 36px no-repeat,
+            $plus 100% center / 36px 36px no-repeat,
+            linear-gradient(var(--wp--preset--color--primary-30), var(--wp--preset--color--primary-30)) center / calc(100% - 72px) 2px no-repeat;
+    }
+
+    // Variante «Retícula con cruces»: la retícula decorativa de «+» (alto y fondos en _secciones.scss).
+    &.is-style-grid-plus:not(.is-style-wide):not(.is-style-dots) {
+        width: 100%;
+        border: 0;
+        opacity: 1;
+    }
+
+    // Variante «Fila de cruces» (Figma 4800:6806): 6 «+» de 36px repartidas de extremo a extremo,
+    // unidas por tramos de línea de 2px que se detienen a 8px de cada cruz.
+    // Es una máscara: el color sale de background-color (editable en Color › Fondo del bloque).
+    &.is-style-plus-row:not(.is-style-wide):not(.is-style-dots) {
+        $p: url("./assets/img/divider-plus.svg");
+        $s: 36px 36px no-repeat;
+        // Cada tramo ocupa un quinto del espacio libre: 36px de cruz + 8px de aire, línea, 8px de aire.
+        $line: linear-gradient(90deg, transparent 44px, #000 44px, #000 calc(100% - 8px), transparent calc(100% - 8px)) 0 center / calc((100% - 36px) / 5) 2px repeat-x;
+        $masks: $p 0 center / #{$s}, $p 20% center / #{$s}, $p 40% center / #{$s}, $p 60% center / #{$s}, $p 80% center / #{$s}, $p 100% center / #{$s}, $line;
+        width: 100%;
+        height: 36px;
+        border: 0;
+        opacity: 1;
+        background: var(--wp--preset--color--primary-30);
+        -webkit-mask: $masks;
+        mask: $masks;
+    }
+}

@@ -1,0 +1,482 @@
+@use '../abstracts/mixins' as *;
+
+// Header ALDAKIN: variante oscura (sobre el hero) y clara.
+
+.site-header {
+	position: relative;
+	z-index: 20;
+
+	// Cabecera fija arriba, transparente sobre el hero oscuro.
+	&--overlay {
+		position: fixed;
+		inset: var(--wp-admin--admin-bar--height, 0px) 0 auto;
+
+		.site-header--dark {
+			transition: background-color .3s ease;
+		}
+	}
+
+	// Cabecera clara (páginas sin hero): fija arriba, con su fondo blanco y ocupando su sitio.
+	&:not(.site-header--overlay) {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 0px);
+	}
+}
+
+// Al hacer scroll (body.scrolled), fondo oscuro.
+body.scrolled .site-header--overlay .site-header--dark {
+	background-color: var(--wp--preset--color--secondary-100);
+}
+
+// Plantillas con cabecera oscura pero sin hero debajo (entradas del blog y cualquier página
+// cuyo contenido no empiece por un cover): fondo oscuro siempre y el contenido empieza bajo la cabecera.
+// (Reglas separadas: un :has() no puede ir dentro de otro y un selector no válido anularía la lista).
+body.single-post .site-header--overlay .site-header--dark {
+	background-color: var(--wp--preset--color--secondary-100);
+}
+
+.wp-site-blocks:has(> .site-header--overlay + main > :first-child:not(.wp-block-cover, .wp-block-post-content)) .site-header--dark {
+	background-color: var(--wp--preset--color--secondary-100);
+}
+
+.wp-site-blocks:has(> .site-header--overlay + main > .wp-block-post-content:first-child > :first-child:not(.wp-block-cover)) .site-header--dark {
+	background-color: var(--wp--preset--color--secondary-100);
+}
+
+body.single-post .wp-site-blocks > .site-header--overlay + main {
+	// padding-top: 89px; // altura de la barra (88) + filete inferior
+}
+
+.wp-site-blocks > .site-header--overlay + main:has(> :first-child:not(.wp-block-cover, .wp-block-post-content)) {
+	padding-top: 89px;
+}
+
+.wp-site-blocks > .site-header--overlay + main:has(> .wp-block-post-content:first-child > :first-child:not(.wp-block-cover)) {
+	padding-top: 89px;
+}
+
+// Plantillas que empiezan por el título (página por defecto, búsqueda, 404, autor):
+// más aire entre la cabecera fija y el título.
+body:is(.page-template-default, .search, .error404, .author) .wp-site-blocks > .site-header--overlay + main.wp-block-group.wp-block-group {
+	padding-top: calc(89px + var(--wp--preset--spacing--80));
+}
+
+// El panel del menú móvil abierto debe quedar por encima de todo.
+.site-header .wp-block-navigation__responsive-container.is-menu-open {
+	z-index: 100000;
+}
+
+.site-header__bar {
+	min-height: 88px;
+	padding-left: var(--wp--custom--layout--padding);
+	padding-right: var(--wp--custom--layout--padding);
+	gap: var(--wp--preset--spacing--30);
+	border-bottom: 1px solid;
+
+	.site-header__logo {
+		margin: 0;
+		flex: none;
+
+		img {
+			display: block;
+			height: auto;
+		}
+	}
+
+	.site-header__nav {
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	// Enlaces del menú: 
+	.site-header__menu {
+		gap: 20px;
+		line-height: 16px;
+
+		.wp-block-navigation-item__content {
+			text-decoration: none;
+		}
+
+		// Solo en escritorio: en el menú móvil (overlay, < 600px) manda el estilo de core.
+		@media (min-width: 600px) {
+			// Solo el <li> de primer nivel: el <ul> desplegable también lleva la clase .wp-block-navigation-submenu
+			// y, si se le aplicaba esto, el desplegable salía en fila horizontal.
+			.wp-block-navigation__container > li.wp-block-navigation-submenu {
+				align-items: center;
+				flex-direction: row;
+				gap: var(--wp--preset--spacing--05);
+
+				> .wp-block-navigation__submenu-icon {
+					width: 16px;
+					height: 16px;
+					margin: 0;
+
+					svg {
+						display: none;
+					}
+
+					&::before {
+						content: '';
+						display: block;
+						width: 16px;
+						height: 16px;
+						background-color: currentColor;
+						mask: url(./assets/icons-collection/plus.svg) center / contain no-repeat;
+					}
+				}
+			}
+		}
+
+	}
+
+	.site-header__cta .wp-block-button__link {
+		white-space: nowrap;
+		padding-top: var(--wp--preset--spacing--05);
+		padding-bottom: var(--wp--preset--spacing--05);
+	}
+
+	@media ($below-laptop) {
+		.site-header__cta {
+			display: none;
+		}
+	}
+}
+
+.site-header--dark {
+	color: var(--wp--preset--color--white);
+	border-bottom-color: rgba(255,255,255,0.25);
+	background-color: transparent;
+
+	a:where(:not(.wp-element-button)) {
+		color: inherit;
+	}
+
+	.wp-block-navigation__responsive-container-open {
+		color: var(--wp--preset--color--white);
+	}
+}
+
+.site-header--light {
+	color: var(--wp--preset--color--foreground);
+	background-color: var(--wp--preset--color--white);
+	border-bottom-color: var(--wp--preset--color--neutral-20);
+
+	a:where(:not(.wp-element-button)) {
+		color: inherit;
+	}
+}
+
+// Submenús desplegables (escritorio; en móvil van dentro del overlay de core)
+@media (min-width: 600px) {
+	.site-header__menu .wp-block-navigation__submenu-container {
+		color: var(--wp--preset--color--foreground);
+		background-color: var(--wp--preset--color--white) !important;
+		border: 0 !important;
+		border-radius: var(--wp--preset--border-radius--05);
+		box-shadow: var(--wp--custom--box-shadow--1);
+		padding: var(--wp--preset--spacing--05) 0;
+		letter-spacing: normal;
+
+		.wp-block-navigation-item__content {
+			padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--20) !important;
+			white-space: nowrap;
+		}
+
+		// Ítems que abren un segundo nivel: el chevron «›» separado 16px del borde del panel.
+		> .wp-block-navigation-submenu {
+			padding-right: 16px;
+
+			> .wp-block-navigation__submenu-icon {
+				margin-right: 0;
+			}
+		}
+
+		// Segundo nivel (fichas de cada hub de servicio): se abre a la derecha, también en columna.
+		// (core lo abre hacia la izquierda cuando el menú está justificado a la derecha y se salía de la pantalla).
+		.wp-block-navigation__submenu-container {
+			top: calc(-1 * var(--wp--preset--spacing--05)) !important;
+			left: 100% !important;
+			right: auto !important;
+		}
+	}
+}
+
+// El menú no debe partirse en dos líneas en escritorio.
+.site-header__menu .wp-block-navigation__container {
+	flex-wrap: nowrap;
+}
+
+// Sin margen superior heredado del blockGap de .wp-site-blocks
+.wp-site-blocks > .site-header {
+	margin-block-start: 0;
+}
+
+// El contenido empieza bajo el header superpuesto, sin hueco.
+.wp-site-blocks > .site-header--overlay + * {
+	margin-block-start: 0;
+}
+
+.site-header__menu {
+	.wp-block-navigation-item__content {
+		white-space: nowrap;
+	}
+
+	.wp-block-navigation-submenu__toggle {
+		background: transparent !important;
+		color: inherit;
+		padding: 0;
+	}
+}
+
+// Menú móvil (overlay): los textos largos de submenú parten línea en vez de desbordar la pantalla.
+.site-header__menu .wp-block-navigation__responsive-container.is-menu-open {
+	.wp-block-navigation-item__content {
+		white-space: normal;
+	}
+
+	// Sangría solo a la derecha (el menú va alineado a la derecha) y sin el tracking ancho del primer nivel.
+	.wp-block-navigation__submenu-container {
+		width: 100%;
+		padding-left: 0 !important;
+		padding-right: var(--wp--preset--spacing--10) !important;
+		letter-spacing: normal;
+	}
+}
+
+// ---------- «Hablemos»: último ítem del menú principal, con submenú de sedes ----------
+// Es un submenú normal de la navegación (editable en Apariencia › Editor › Navegación),
+// con la clase adicional «site-header__hablemos». En escritorio se pinta como el botón verde
+// con icono de chat a la izquierda. En la superposición del menú (con cualquier ancho) no se aplica:
+// allí manda el estilo de la superposición, con el chat delante y el «+» a la derecha.
+@media (min-width: 600px) {
+	.site-header__bar .site-header__menu .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > li.site-header__hablemos {
+		flex-direction: row;
+		margin-left: calc(var(--wp--preset--spacing--30) - 20px);
+		padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--30) var(--wp--preset--spacing--05) var(--wp--preset--spacing--20);
+		border: 0;
+		border-radius: var(--wp--preset--border-radius--1);
+		color: var(--wp--preset--color--white);
+		background-color: var(--wp--preset--color--primary-80);
+		transition: background-color .2s ease;
+
+		> .wp-block-navigation__submenu-icon {
+			order: -1;
+			margin-right: var(--wp--preset--spacing--05);
+		}
+
+		> .wp-block-navigation-item__content {
+			order: 1;
+			color: inherit;
+		}
+
+		> .wp-block-navigation__submenu-icon::before {
+			mask-image: url(./assets/icons-collection/chat.svg);
+		}
+
+		&:hover,
+		&:focus-within {
+			background-color: var(--wp--preset--color--primary-90);
+		}
+
+		// El panel de sedes, alineado al borde derecho del botón.
+		> .wp-block-navigation__submenu-container {
+			left: auto !important;
+			right: 0 !important;
+		}
+	}
+}
+
+// Entre 1280 y 1439 px el menú va justo: se aprietan los huecos para que quepa en una línea.
+@media (min-width: 1280px) and (max-width: 1439px) {
+	.site-header__bar {
+		gap: var(--wp--preset--spacing--20);
+
+		.site-header__nav { gap: var(--wp--preset--spacing--20); }
+		.site-header__menu { gap: 12px; letter-spacing: 1.5px; }
+	}
+}
+
+// Desplegables de primer nivel: separados ~10 px del ítem. Un «puente» invisible (::before)
+// cubre el hueco para que el submenú no se cierre al bajar el ratón hasta él.
+@media (min-width: 600px) {
+	.site-header__menu .wp-block-navigation__container > li > .wp-block-navigation__submenu-container {
+		margin-top: 10px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 100%;
+			height: 12px;
+		}
+	}
+}
+
+// Segundo nivel: separado ~10 px a la derecha del panel de primer nivel, con puente invisible.
+@media (min-width: 600px) {
+	.site-header__menu .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
+		margin-left: 10px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			right: 100%;
+			width: 12px;
+		}
+	}
+}
+
+// ---------- Superposición de navegación (template part «Superposición de navegación») ----------
+// El menú de la superposición es otro bloque de navegación (submenús con icono: el texto lleva
+// a su página y el «+» abre o cierra el submenú) que se pinta dentro del panel abierto. Sus
+// submenús se integran en la lista: sin panel blanco, sin posición absoluta y con sangría a la
+// izquierda. El «+» pasa a «−» al abrir. «Hablemos» es un botón verde a todo el ancho, con el
+// relleno de los botones. Solo dentro del panel abierto: el escritorio no cambia.
+$ov: ".wp-block-navigation__responsive-container.is-menu-open";
+
+// La lista (y su bloque) ocupan todo el ancho del panel, para que «Hablemos» llegue de lado a lado.
+#{$ov} .wp-block-navigation:has(li.open-on-hover-click),
+#{$ov} .wp-block-navigation__container:has(> li.open-on-hover-click) {
+	width: 100%;
+	align-items: stretch !important;
+}
+
+#{$ov} li.open-on-hover-click {
+	position: relative;
+	flex-direction: row !important;
+	flex-wrap: wrap;
+	align-items: center !important;
+	gap: 0 !important;
+	width: 100%;
+
+	// Texto: enlace a la página, ocupa la fila salvo el hueco del «+».
+	> .wp-block-navigation-item__content {
+		flex: 1 1 0;
+		order: 0 !important;
+		padding: 0 !important;
+		justify-content: flex-start;
+		text-align: left;
+	}
+
+	// «+» a la derecha: abre y cierra el submenú (pasa a «−»).
+	> .wp-block-navigation-submenu__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		order: 1 !important;
+		width: 32px !important;
+		height: 32px !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		color: inherit;
+		background: transparent !important;
+		cursor: pointer;
+
+		svg { display: none; }
+
+		&::before {
+			content: '';
+			display: block;
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url(./assets/icons-collection/plus.svg) center / contain no-repeat;
+		}
+
+		&[aria-expanded="true"]::before {
+			mask-image: url(./assets/icons-collection/minus.svg);
+		}
+	}
+
+	// Submenú en el flujo de la lista, debajo del ítem, sin fondo ni sombra y con sangría.
+	> .wp-block-navigation__submenu-container {
+		position: static !important;
+		inset: auto !important;
+		order: 2 !important;
+		flex-basis: 100%;
+		min-width: 0 !important;
+		margin: 0 !important;
+		padding: 0 0 0 var(--wp--preset--spacing--20) !important;
+		color: inherit !important;
+		background: transparent !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		font-size: var(--wp--preset--font-size--body);
+		letter-spacing: normal;
+
+		&::before { display: none; }
+
+		.wp-block-navigation-item__content {
+			padding: var(--wp--preset--spacing--05) 0 !important;
+			white-space: normal;
+		}
+
+		> .wp-block-navigation-submenu { padding-right: 0; }
+	}
+
+	// Cerrado: no ocupa sitio (tampoco se abre al pasar el ratón). Abierto: en columna.
+	> .wp-block-navigation-submenu__toggle[aria-expanded="false"] ~ .wp-block-navigation__submenu-container {
+		display: none !important;
+	}
+
+	> .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+		display: flex !important;
+		flex-direction: column;
+		width: 100% !important;
+		height: auto !important;
+		margin-top: var(--wp--preset--spacing--05) !important;
+		visibility: visible !important;
+		opacity: 1 !important;
+		overflow: visible !important;
+	}
+
+	// «Hablemos»: botón verde a todo el ancho (enlace) con el chat delante y el «+» dentro, a la derecha.
+	&.site-header__hablemos {
+		margin: 0 !important;
+		padding: 0 !important;
+		color: inherit !important;
+		background: transparent !important;
+
+		> .wp-block-navigation-item__content {
+			flex-basis: 100%;
+			display: flex;
+			align-items: center;
+			gap: var(--wp--preset--spacing--05);
+			padding: var(--wp--preset--spacing--10) calc(var(--wp--preset--spacing--30) + 32px) var(--wp--preset--spacing--10) var(--wp--preset--spacing--30) !important;
+			border-radius: var(--wp--preset--border-radius--1);
+			color: var(--wp--preset--color--white);
+			background-color: var(--wp--preset--color--primary-80);
+			font-size: var(--wp--preset--font-size--body);
+			letter-spacing: var(--wp--custom--letter-spacing--button);
+			line-height: 1.5;
+			transition: background-color .2s ease;
+
+			&::before {
+				content: '';
+				flex: none;
+				width: 20px;
+				height: 20px;
+				background-color: currentColor;
+				mask: url(./assets/icons-collection/chat.svg) center / contain no-repeat;
+			}
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--wp--preset--color--primary-90);
+			}
+		}
+
+		// El «+» se coloca sobre el borde derecho del botón verde.
+		> .wp-block-navigation-submenu__toggle {
+			position: absolute;
+			top: calc(var(--wp--preset--spacing--10) + 0.75rem - 16px);
+			right: var(--wp--preset--spacing--20);
+			color: var(--wp--preset--color--white);
+			z-index: 1;
+		}
+	}
+}

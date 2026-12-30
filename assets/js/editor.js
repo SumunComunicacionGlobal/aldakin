@@ -1,137 +1,5 @@
 
 wp.domReady( () => {
-	wp.blocks.registerBlockStyle( 'core/list', [
-		{
-			name: 'default',
-			label: 'Default',
-			isDefault: true,
-		},
-		{
-			name: 'separator-list',
-			label: 'Separador',
-		},
-		{
-			name: 'arrow-list',
-			label: 'Flecha simple',
-		},
-		{
-			name: 'arrow-separator-list',
-			label: 'Flecha con separador',
-		},
-		{
-			name: 'arrow-mini-separator-list',
-			label: 'Flecha mini con separador',
-		},
-
-		{
-			name: 'check-separator-list',
-			label: 'Check con separador',
-		},
-		{
-			name: 'check-list',
-			label: 'Check simple',
-		},
-	] );
-	wp.blocks.registerBlockStyle( 'core/button', [
-		{
-			name: 'default',
-			label: 'Default',
-			isDefault: true,
-		},
-		{
-			name: 'with-arrow',
-			label: 'Con Flecha',
-		},
-		{
-			name: 'outline-with-arrow',
-			label: 'Contorno con Flecha',
-		},
-	] );
-
-	wp.blocks.registerBlockStyle( 'core/paragraph', [
-		{
-			name: 'default',
-			label: 'Default',
-			isDefault: true,
-		},
-		{
-			name: 'badge',
-			label: 'Píldora',
-		},
-		{
-			name: 'eyebrow',
-			label: 'Eyebrow',
-		}
-	] );
-
-		wp.blocks.registerBlockStyle( 'core/heading', [
-		{
-			name: 'default',
-			label: 'Default',
-			isDefault: true,
-		},
-		{
-			name: 'badge',
-			label: 'Píldora',
-		},
-		{
-			name: 'eyebrow',
-			label: 'Eyebrow',
-		}
-	] );
-
-	wp.blocks.registerBlockStyle( 'core/cover', [
-		{
-			name: 'cover-contain-background',
-			label: 'Contain Background',
-		},
-	] );
-
-	wp.blocks.registerBlockStyle( 'core/quote', [
-		{
-			name: 'quote-card',
-			label: 'Card',
-		},
-	] );
-
-	wp.blocks.registerBlockStyle( 'core/query', [
-		{
-			name: 'is-related-posts',
-			label: 'Related by category',
-		},
-	] );
-
-	wp.blocks.registerBlockStyle( 'core/group', [
-		{
-			name: 'group-horizontal-scroll',
-			label: 'Horizontal scroll',
-		},
-		{
-			name: 'group-horizontal-scroll-btns',
-			label: 'Horizontal scroll with buttons',
-		},
-		{
-			name: 'margin-vertical',
-			label: 'Margin vertical (top & bottom 80px)',
-		},
-		{
-			name: 'badge',
-			label: 'Párrafos en píldora',
-		},
-		{
-			name: 'arrow-on-top',
-			label: 'Flecha encima',
-		},
-		{
-			name: 'carousel',
-			label: 'Carrusel',
-		},
-		{
-			name: 'card',
-			label: 'Card',
-		}
-	] );
-	
 	wp.blocks.registerBlockVariation( 'core/group', [
 		{
 			name: 'group-horizontal-scroll',
@@ -152,7 +20,7 @@ wp.domReady( () => {
 			description: 'Items in Horizontal scroll with buttons',
 			isDefault: false,
 			attributes: {
-				className: 'is-style-group-horizontal-scroll--btns',
+				className: 'is-style-group-horizontal-scroll-btns',
 			},
 		},
 	] );
@@ -189,3 +57,35 @@ wp.data.subscribe(function() {
 	}, 1);
 });
 
+
+/*
+ * CTA final (patrón 267): el titular y la entradilla están enlazados a la fuente
+ * «aldakin/cta», que en la web los cambia por el texto de cada contenido. En el
+ * editor se ve y se edita el texto del propio bloque (el texto por defecto).
+ */
+wp.domReady( () => {
+	if ( ! wp.blocks.registerBlockBindingsSource ) {
+		return;
+	}
+	const own = ( select, clientId, bindings ) => {
+		const attrs = select( 'core/block-editor' ).getBlockAttributes( clientId ) || {};
+		const values = {};
+		Object.keys( bindings ).forEach( ( name ) => {
+			const v = attrs[ name ];
+			values[ name ] = v && typeof v !== 'string' ? v.toString() : v;
+		} );
+		return values;
+	};
+	wp.blocks.registerBlockBindingsSource( {
+		name: 'aldakin/cta',
+		getValues: ( { select, clientId, bindings } ) => own( select, clientId, bindings ),
+		setValues: ( { dispatch, clientId, bindings } ) => {
+			const values = {};
+			Object.keys( bindings ).forEach( ( name ) => {
+				values[ name ] = bindings[ name ].newValue;
+			} );
+			dispatch( 'core/block-editor' ).updateBlockAttributes( clientId, values );
+		},
+		canUserEditValue: () => true,
+	} );
+} );

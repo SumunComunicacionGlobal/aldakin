@@ -63,3 +63,33 @@ require get_template_directory() . '/inc/template-functions.php';
 
 // Icon collection
 require get_template_directory() . '/inc/smn_icons.php';
+
+/**
+ * Estilos de bloque del theme (variaciones de theme.json).
+ */
+require get_template_directory() . '/inc/smn_block-styles.php';
+
+/**
+ * CTA final: texto por contenido (ACF + block bindings).
+ */
+require get_template_directory() . '/inc/smn_cta-bindings.php';
+
+/**
+ * Clase por término en el bloque Términos (colores por división).
+ */
+require get_template_directory() . '/inc/smn_term-classes.php';
+require get_template_directory() . '/inc/smn_post-carousel.php';
+require get_template_directory() . '/inc/smn_lined-group.php';
+require get_template_directory() . '/inc/smn_draft-cards.php';
+require get_template_directory() . '/inc/smn_proyectos-idi.php';
+require get_template_directory() . '/inc/smn_t3-consultas.php';
+
+/**
+ * Categoría de patrones.
+ */
+require get_template_directory() . '/inc/smn_patterns.php';
+
+/**
+ * Apoyo de plantillas (campos de proyecto, índice, compartir).
+ */
+require get_template_directory() . '/inc/smn_plantillas.php';

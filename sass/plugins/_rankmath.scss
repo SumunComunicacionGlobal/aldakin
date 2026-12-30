@@ -1,14 +1,122 @@
+// ---------- Preguntas frecuentes de Rank Math (con «Convert Rank Math FAQ to Accordion») ----------
+// Un solo estilo para todo el sitio (Figma Section/Faqs, igual que el acordeón core/details
+// .is-style-faq): pregunta en heading-4, «+» de 27px que gira a «×» al abrir, filete de 1,5px.
+// Lo único que cambia con el fondo es el color: en secciones de texto blanco (fondo oscuro)
+// el filete y el icono toman el color del texto.
+
 :root {
-    --inbrmfa-border-color: var(--wp--preset--color--neutral-30);
-    --inbrmfa-border-width: 1px;
+    --inbrmfa-border-width: 0;
     --inbrmfa-border-style: solid;
-    --inbrmfa-border-radius: var(--wp--custom--border-radius--025);
-    --inbrmfa-question-font-size: var(--wp--custom--font-size--heading-6);
-    --inbrmfa-question-color: var(--wp--preset--color--foreground);
+    --inbrmfa-border-color: transparent;
+    --inbrmfa-border-radius: 0;
+    --inbrmfa-question-font-size: var(--wp--preset--font-size--heading-4);
+    --inbrmfa-question-color: inherit;
     --inbrmfa-question-bg-color: transparent;
     --inbrmfa-question-text-align: left;
-    --inbrmfa-answer-font-size: var(--wp--custom--font-size--base);
-    --inbrmfa-answer-color: var(--wp--preset--color--foreground);
+    --inbrmfa-answer-font-size: var(--wp--preset--font-size--body);
+    --inbrmfa-answer-color: inherit;
     --inbrmfa-answer-bg-color: transparent;
     --inbrmfa-answer-text-align: left;
+}
+
+#rank-math-faq {
+    --faq-line: var(--wp--preset--color--primary);
+    --faq-icon: var(--wp--preset--color--primary);
+    --faq-icon-size: 27px;
+
+    display: grid;
+    gap: 0;
+    margin-top: var(--wp--preset--spacing--60);
+
+    .is-style-section-white-crosses & {
+        background-color: var(--wp--preset--color--white);
+        padding: var(--wp--preset--spacing--10);
+    }
+
+    // En la columna derecha de la sección (título a la izquierda), arranca a la altura del título.
+    .wp-block-column > &:first-child {
+        margin-top: 0;
+    }
+
+    .has-white-color & {
+        --faq-line: var(--wp--preset--color--secondary-20);
+        --faq-icon: currentColor;
+    }
+
+    .rank-math-list-item {
+        margin: 0;
+        padding-block: var(--wp--preset--spacing--20);
+        border: 0;
+        border-bottom: 1.5px solid var(--faq-line);
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .rank-math-question {
+        position: relative;
+        margin: 0 !important;
+        padding: 0 calc(var(--faq-icon-size) + var(--wp--preset--spacing--20)) 0 0;
+        border: 0;
+        color: inherit;
+        font-family: inherit;
+        font-size: var(--wp--preset--font-size--heading-4);
+        font-weight: 400;
+        line-height: 1.2;
+        cursor: pointer;
+
+        // El «+» se alinea con la primera línea del título (también si ocupa dos):
+        // centrado en una línea de 1.2em, no en toda la altura de la pregunta.
+        &::after {
+            content: "";
+            position: absolute;
+            top: calc((1.2em - var(--faq-icon-size)) / 2);
+            right: 0;
+            width: var(--faq-icon-size);
+            height: var(--faq-icon-size);
+            margin: 0;
+            padding: 0;
+            color: inherit; // el plugin pone #000 en el ::after (afecta a currentColor)
+            background-color: var(--faq-icon);
+            mask: url("./assets/img/faq-plus.svg") center / contain no-repeat;
+            transform: none;
+            transition: transform .3s ease;
+        }
+
+        &.rm-faq-question-active {
+            border-bottom: 0;
+        }
+    }
+
+    // El icono sigue solo la clase del plugin, que también abre y cierra la respuesta.
+    // (La clase .active que pone smn.js no se quita al cerrarse otra pregunta: no usarla.)
+    .rank-math-question.rm-faq-question-active::after {
+        content: "";
+        transform: rotate(45deg);
+    }
+
+    // Salto al desplegar: el plugin abre la respuesta con slideDown(), que pone overflow:hidden
+    // mientras anima. Con overflow los márgenes del primer y último párrafo cuentan dentro de la
+    // respuesta; al terminar se quita y esos márgenes «colapsan» hacia fuera: la pregunta salta
+    // 16px al final. Sin márgenes en los extremos y con el aire como padding (que slideDown anima
+    // igual), la altura es la misma durante y después de la animación.
+    .rank-math-answer {
+        margin: 0;
+        padding: var(--wp--preset--spacing--10) 0 0;
+        color: inherit;
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .rank-math-question::after {
+            transition: none;
+        }
+    }
 }

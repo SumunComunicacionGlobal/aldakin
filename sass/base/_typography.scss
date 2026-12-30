@@ -4,8 +4,8 @@
 
 [class*="has-heading-"][class*="-font-size"] {
     line-height: var(--wp--custom--line-height--headings);
-    font-family: var(--wp--preset--font-family--font-heading);
-    font-weight: bold;
+    font-family: var(--wp--preset--font-family--font-main);
+    font-weight: 400;
 }
 
 .has-medium-font-size {
@@ -18,7 +18,7 @@
 }
 
 .has-white-background-color {
-    color: var(--wp--preset--color--neutral-white);
+    color: var(--wp--preset--color--white);
 }
 
 .wp-block-group.is-style-badge {
@@ -39,3 +39,8 @@ p.is-style-badge,
 label {
     font-size: var(--wp--preset--font-size--small);
 }
+
+a[href*="tel:"] {
+    text-decoration: none;
+    color: inherit;
+}   

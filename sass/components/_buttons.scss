@@ -1,6 +1,27 @@
 @use '../abstracts/mixins' as *;
 
-.wp-block-buttons .wp-block-button:not([class*="-with-arrow"]) .wp-block-button__link {
+.is-style-sumun-link a {
+	font-weight: 500;
+	text-decoration: none;
+	color: currentColor;
+
+	&:after {
+		content: '';
+		display: inline-block;
+		margin-left: 8px;
+		width: 24px;
+		height: 24px;
+		vertical-align: middle;
+		background-color: currentColor;
+		mask-image: url(./assets/icons-collection/arrow-right.svg);
+		mask-size: cover;
+		mask-repeat: no-repeat;
+		transition: transform 0.3s ease;
+	}
+
+}
+
+.wp-block-buttons .wp-block-button:not([class*="-with-arrow"]):not([class*="icon-"]) .wp-block-button__link {
 	transition: transform 0.3s ease;
 	
 	&:hover {
@@ -17,7 +38,7 @@
 
 .wp-block-button.is-style-with-arrow .wp-block-button__link,
 .wp-block-button.is-style-outline-with-arrow .wp-block-button__link,
-.wp-block-query .wp-block-post a.wp-block-post-excerpt__more-link {
+.wp-block-button.is-style-link-arrow .wp-block-button__link {
 	display: flex;
 	justify-content: center;
 	align-items: flex-start;
@@ -34,31 +55,48 @@
 		width: 24px;
 		height: 24px;
 		background-color: currentColor; /* Esto asegura que el color del SVG coincida con el color del texto */
-		mask-image: url(./assets/icons-collection/arrow-right-up.svg);
+		mask-image: url(./assets/icons-collection/arrow-right.svg);
 		mask-size: cover;
 		mask-repeat: no-repeat;
 		transition: transform 0.3s ease;
 	}
 
-
 }
 
-.wp-block-button.is-style-with-arrow,
-.wp-block-button.is-style-outline-with-arrow {
+.wp-block-button.is-style-link-arrow .wp-block-button__link {
+	padding: 0;
+	background-color: transparent;
+	color: inherit;
+}
 
-	:not(#masthead) & {
-		@media ($below-mobile) {
-				width: 100%;
-				flex-basis: 100%;
-			}
+// .wp-block-button.is-style-with-arrow,
+// .wp-block-button.is-style-outline-with-arrow {
+
+// 	:not(#masthead) & {
+// 		@media ($below-mobile) {
+// 			width: 100%;
+// 			flex-basis: 100%;
+// 		}
+// 	}
+// }
+
+.wp-block-buttons.is-content-justification-right {
+	@media ($below-mobile) {
+		justify-content: center;
+	}
+	@media ($below-mobile-xs) {
+		.wp-block-button {
+			width: 100%;
+			flex-basis: 100%;
 		}
+	}
 }
 
 
 .wp-block-button.is-style-outline-with-arrow .wp-block-button__link {
 	background-color: transparent;
 	border-color: currentColor;
-    border-width: 2px;
+    border-width: 1px;
     border-style: solid;
     color: currentColor;
 }
@@ -83,4 +121,63 @@
 		filter: invert(0.5);
 	}
 
+}
+// «Ver más» del extracto (p. ej. «Ver proyecto» en las tarjetas de un bucle): Button/Outline-Icon del diseño
+// (Figma 4815:5025): contorno de 1px, radio 16px, texto 16/24 con 1px de espaciado y «+» de 24px, a la derecha.
+.wp-block-post-excerpt__more-text {
+	display: flex;
+	justify-content: flex-end;
+	margin: auto 0 0;
+	padding-top: var(--wp--preset--spacing--20);
+}
+
+a.wp-block-post-excerpt__more-link {
+	position: relative;
+	z-index: 2; // por encima del enlace que hace clicable toda la tarjeta
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--05);
+	padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--20) var(--wp--preset--spacing--05) var(--wp--preset--spacing--30);
+	border: 1px solid currentColor;
+	border-radius: var(--wp--preset--border-radius--1);
+	color: inherit;
+	font-size: var(--wp--preset--font-size--body, 1rem);
+	line-height: 24px;
+	letter-spacing: var(--wp--custom--letter-spacing--button);
+	text-decoration: none;
+	transition: background-color .3s ease;
+
+	&::after {
+		content: '';
+		flex: none;
+		width: 24px;
+		height: 24px;
+		background-color: currentColor;
+		mask: url(./assets/icons-collection/plus.svg) center / contain no-repeat;
+		transition: transform .3s ease;
+	}
+
+	&:hover {
+		background-color: rgb(255 255 255 / 15%);
+		color: inherit;
+
+		&::after { transform: rotate(90deg); }
+	}
+}
+
+.wp-block-button.is-style-chat-icon .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+
+	&::before {
+		content: '';
+		display: inline-block;
+		flex: none;
+		width: 24px;
+		height: 20px;
+		background-color: currentColor;
+		mask: url(./assets/icons-collection/chat.svg) center / contain no-repeat;
+		margin-bottom: -2px;
+	}
 }

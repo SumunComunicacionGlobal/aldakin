@@ -1,0 +1,652 @@
+// Secciones de las páginas T3 (servicio), T5 (institucional y credenciales) y T6 (sede).
+
+// ---------- Marco con esquinas (fotos y vídeos) ----------
+// Figma 4736:7886: la imagen queda a 14 px del borde; un filete fino a 7 px la rodea
+// y cuatro cuadrados de 14 px marcan las esquinas. Se dibuja con un solo ::before
+// (borde a base de degradados), así se adapta a cualquier proporción sin imágenes
+// y deja libre el ::after (botón de reproducir de los vídeos).
+.wp-block-image.is-style-framed,
+.wp-block-cover.is-style-framed,
+.wp-block-embed.is-style-framed,
+.aldakin-mapa.is-style-framed,
+.wp-block-video.is-style-framed,
+.wp-block-youtube.is-style-framed,
+.wp-block-post-featured-image.is-style-framed,
+.wp-block-media-text .wp-block-media-text__media {
+	--aldakin-marco-pad: 14px;
+	--aldakin-marco-color: var(--wp--preset--color--neutral-30, #bfc2c5);
+	--aldakin-marco-filete: var(--wp--preset--color--neutral-20, #dbdddf);
+	--aldakin-marco-cruz: var(--wp--preset--color--neutral-50, #868a91);
+
+	position: relative;
+	box-sizing: border-box;
+	padding: var(--aldakin-marco-pad);
+
+	&::before {
+		--c: var(--aldakin-marco-color);
+		--s: var(--aldakin-marco-pad);
+		--m: calc(var(--aldakin-marco-pad) / 2);
+		--linea: linear-gradient(var(--aldakin-marco-filete), var(--aldakin-marco-filete));
+		--k: var(--aldakin-marco-cruz);
+		--cruz-v: linear-gradient(to right, transparent calc(50% - .5px), var(--k) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+		--cruz-h: linear-gradient(to bottom, transparent calc(50% - .5px), var(--k) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+		// Cruces dentro de la foto: centro a 10 px de cada esquina de la imagen.
+		--x0: calc(var(--s) + 7px);
+		--cuadro-x: linear-gradient(to right, var(--c) 1px, transparent 1px calc(100% - 1px), var(--c) calc(100% - 1px));
+		--cuadro-y: linear-gradient(to bottom, var(--c) 1px, transparent 1px calc(100% - 1px), var(--c) calc(100% - 1px));
+
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background:
+			// Cruces finas sobre la foto, junto a cada esquina (Figma: «+» en neutral-50).
+			var(--cruz-v) left var(--x0) top var(--x0) / 7px 7px no-repeat,
+			var(--cruz-h) left var(--x0) top var(--x0) / 7px 7px no-repeat,
+			var(--cruz-v) right var(--x0) top var(--x0) / 7px 7px no-repeat,
+			var(--cruz-h) right var(--x0) top var(--x0) / 7px 7px no-repeat,
+			var(--cruz-v) left var(--x0) bottom var(--x0) / 7px 7px no-repeat,
+			var(--cruz-h) left var(--x0) bottom var(--x0) / 7px 7px no-repeat,
+			var(--cruz-v) right var(--x0) bottom var(--x0) / 7px 7px no-repeat,
+			var(--cruz-h) right var(--x0) bottom var(--x0) / 7px 7px no-repeat,
+			// Cuadrados de las esquinas (dos capas cada uno: lados verticales y horizontales).
+			var(--cuadro-x) left top / var(--s) var(--s) no-repeat,
+			var(--cuadro-y) left top / var(--s) var(--s) no-repeat,
+			var(--cuadro-x) right top / var(--s) var(--s) no-repeat,
+			var(--cuadro-y) right top / var(--s) var(--s) no-repeat,
+			var(--cuadro-x) left bottom / var(--s) var(--s) no-repeat,
+			var(--cuadro-y) left bottom / var(--s) var(--s) no-repeat,
+			var(--cuadro-x) right bottom / var(--s) var(--s) no-repeat,
+			var(--cuadro-y) right bottom / var(--s) var(--s) no-repeat,
+			// Filete a media distancia entre el borde y la imagen.
+			var(--linea) left var(--m) top var(--m) / calc(100% - 2 * var(--m)) 1px no-repeat,
+			var(--linea) left var(--m) bottom var(--m) / calc(100% - 2 * var(--m)) 1px no-repeat,
+			var(--linea) left var(--m) top var(--m) / 1px calc(100% - 2 * var(--m)) no-repeat,
+			var(--linea) right var(--m) top var(--m) / 1px calc(100% - 2 * var(--m)) no-repeat;
+	}
+}
+
+// En la portada (vídeos) la imagen y el velo ocupan toda la caja: se recogen al hueco del marco.
+// Sin redondeo en la caja, que recortaría los cuadrados de las esquinas.
+.wp-block-cover.is-style-framed {
+	border-radius: 0;
+	overflow: visible;
+
+	// Por encima de la imagen y el velo, para que se vean las cruces.
+	&::before { z-index: 2; }
+
+	> .wp-block-cover__image-background,
+	> .wp-block-cover__video-background,
+	> .wp-block-cover__background {
+		top: var(--aldakin-marco-pad);
+		left: var(--aldakin-marco-pad);
+		width: calc(100% - 2 * var(--aldakin-marco-pad));
+		height: calc(100% - 2 * var(--aldakin-marco-pad));
+	}
+}
+
+.wp-block-image.is-style-framed,
+.wp-block-cover.is-style-framed,
+.aldakin-mapa.is-style-framed,
+.wp-block-post-featured-image.is-style-framed {
+	img,
+	&.wp-block-cover {
+		display: block;
+		width: 100%;
+	}
+}
+
+// ---------- Anclas de página ----------
+.aldakin-anclas-sec {
+	position: sticky;
+	top: 88px;
+	z-index: 20;
+
+	body.admin-bar & {
+		top: 120px; // Admin bar de escritorio: 32 px.
+
+		@media (max-width: 782px) {
+			top: 134px; // Admin bar móvil: 46 px.
+		}
+	}
+
+	// Fila de botones en una sola línea con scroll horizontal (dedo, trackpad y rueda vía anclas.js).
+	// Los márgenes automáticos centran la fila cuando cabe y dejan ver el principio cuando no.
+	> .wp-block-buttons {
+		flex-wrap: nowrap !important;
+		justify-content: flex-start !important;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		// A sangre hasta los bordes de la ventana; el relleno interno igual al margen del contenido
+		// mantiene el primer y el último botón alineados con el resto de la página.
+		max-width: none !important;
+		margin-left: calc(50% - 50vw) !important;
+		margin-right: calc(50% - 50vw) !important;
+		padding-inline: calc(50vw - 50%);
+		// scroll-padding-inline lo fija anclas.js igual al padding (aquí el % se resolvería contra la propia fila).
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+
+		&::-webkit-scrollbar { display: none; }
+
+		> .wp-block-button {
+			flex: none;
+			scroll-snap-align: start;
+
+			&:first-child { margin-left: auto; }
+			&:last-child { margin-right: auto; }
+		}
+
+		.wp-block-button__link { white-space: nowrap; }
+
+		// Degradado en el borde por el que queda contenido (clases que pone anclas.js).
+		&.has-more-right { mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+		&.has-more-left { mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+		&.has-more-left.has-more-right { mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+	}
+
+	// Botón de la sección visible.
+	.wp-block-button.is-active .wp-block-button__link {
+		background-color: var(--wp--preset--color--primary-10);
+	}
+
+	@media (max-width: 781px) {
+		padding-top: var(--wp--preset--spacing--05) !important;
+		padding-bottom: var(--wp--preset--spacing--05) !important;
+
+		> .wp-block-buttons {
+			gap: var(--wp--preset--spacing--05);
+		}
+
+		.wp-block-button.is-style-outline-icon-arrow-down .wp-block-button__link {
+			gap: 4px;
+			padding: 4px 8px 4px 12px;
+			font-size: var(--wp--preset--font-size--caption);
+
+			&::after {
+				width: 16px;
+				height: 16px;
+			}
+		}
+	}
+}
+
+ul.aldakin-anclas {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--wp--preset--font-size--caption);
+	letter-spacing: var(--wp--custom--letter-spacing--caption);
+	text-transform: uppercase;
+	font-weight: 700;
+
+	li {
+		display: inline-flex;
+		align-items: center;
+
+		+ li::before {
+			content: "";
+			width: 56px;
+			height: 16px;
+			margin-inline: 4px;
+			background:
+				url("./assets/img/divider-plus.svg") center / 14px 14px no-repeat,
+				linear-gradient(currentColor, currentColor) left center / 18px 1px no-repeat,
+				linear-gradient(currentColor, currentColor) right center / 18px 1px no-repeat;
+			opacity: .8;
+			mask: none;
+		}
+
+		+ li::after {
+			display: none;
+		}
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover { text-decoration: underline; }
+	}
+}
+
+// ---------- Lista en dos columnas (texto + lista con «+») ----------
+.aldakin-lista {
+	.aldakin-lista__cols {
+		gap: var(--wp--preset--spacing--60);
+	}
+
+	ul.is-style-plus-list {
+		margin: 0;
+	}
+
+	.aldakin-lista__label {
+		display: inline-block;
+		min-width: 90px;
+		margin-right: var(--wp--preset--spacing--10);
+		font-size: var(--wp--preset--font-size--caption);
+		letter-spacing: var(--wp--custom--letter-spacing--caption);
+		text-transform: uppercase;
+		color: var(--wp--preset--color--primary);
+	}
+
+	&.is-style-section-green .aldakin-lista__label,
+	&.is-style-section-navy .aldakin-lista__label , &.is-style-section-blue .aldakin-lista__label {
+		color: var(--wp--preset--color--primary-40);
+	}
+}
+
+// Tonos de verde para bloques apilados (credenciales).
+.aldakin-tono-2.is-style-section-green { background-color: var(--wp--preset--color--primary-90); }
+.aldakin-tono-3.is-style-section-green { background-color: var(--wp--preset--color--primary-100); }
+.aldakin-tono-4.is-style-section-green { background-color: var(--wp--preset--color--accent); }
+
+// ---------- Filas alternas (imagen enmarcada + texto) ----------
+.wp-block-media-text {
+	gap: var(--wp--preset--spacing--60);
+	grid-template-columns: 50% 1fr;
+	margin-block: var(--wp--preset--spacing--60);
+
+	&.has-media-on-the-right {
+		grid-template-columns: 1fr 50%;
+	}
+
+	.wp-block-media-text__media {
+		// Marco con esquinas: ver «Marco con esquinas» al principio del archivo.
+		img {
+			aspect-ratio: 584 / 400;
+			object-fit: cover;
+		}
+	}
+
+	.wp-block-media-text__content {
+		padding: 0;
+
+		> * { margin-block: 0; }
+		> * + * { margin-top: var(--wp--preset--spacing--10); }
+	}
+
+	@media (max-width: 781px) {
+		gap: var(--wp--preset--spacing--30);
+	}
+}
+
+// ---------- Banda «24h» ----------
+.aldakin-banda-24h {
+	gap: var(--wp--preset--spacing--40);
+	align-items: center;
+	padding: var(--wp--preset--spacing--20) 80px var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+	border-radius: var(--wp--preset--border-radius--1);
+	background: var(--wp--preset--color--secondary-100) url("./assets/img/card-plus.svg") right 24px center / 35px no-repeat;
+	color: var(--wp--preset--color--white);
+
+	> * { margin: 0; }
+
+	.aldakin-banda-24h__cifra {
+		font-family: var(--wp--preset--font-family--font-display);
+		font-size: var(--wp--preset--font-size--display);
+		line-height: 1;
+		color: var(--wp--preset--color--primary-50);
+	}
+
+	// Etiqueta «Servicio técnico» sobre la cifra (Figma T3): sin el borde blanco del estilo.
+	p.is-style-tag { border-color: transparent; }
+
+	> p { min-width: 0; }
+
+	// Móvil: la cifra arriba y el texto debajo.
+	@media (max-width: 781px) {
+		flex-wrap: wrap !important;
+		gap: var(--wp--preset--spacing--10);
+	}
+}
+
+.aldakin-banda-24h__grupo {
+	flex-shrink: 0;
+
+	> * { margin: 0; }
+	> * + * { margin-top: var(--wp--preset--spacing--05); }
+
+	// Sin cifra (anulación vacía) tampoco se muestra la etiqueta.
+	&:has(> .aldakin-banda-24h__cifra:empty) { display: none; }
+}
+
+// ---------- Cobertura: pasos con línea arriba y abajo (patrón sincronizado 901) ----------
+// Cada paso es un párrafo «<strong>Título</strong><br>texto» (anulable en cada página):
+// el título se pinta como un heading-4 y el texto en gris.
+.aldakin-cobertura__pasos > .wp-block-group > p:has(> strong:first-child) {
+	color: var(--wp--preset--color--neutral-60);
+
+	> strong:first-child {
+		display: block;
+		margin-bottom: var(--wp--preset--spacing--10);
+		font-size: var(--wp--preset--font-size--heading-4);
+		font-weight: 400;
+		line-height: 1.2;
+		color: var(--wp--preset--color--secondary-100);
+	}
+
+	> strong:first-child + br { display: none; }
+}
+
+// ---------- Columnas con línea superior ----------
+.wp-block-columns.aldakin-columnas-linea {
+	gap: var(--wp--preset--spacing--30);
+
+	> .wp-block-column {
+		padding-top: var(--wp--preset--spacing--20);
+		border-top: 2px solid var(--wp--preset--color--primary);
+
+		> * { margin-block: 0; }
+		> * + * { margin-top: var(--wp--preset--spacing--10); }
+	}
+
+	.aldakin-columnas-linea__titulo {
+		color: var(--wp--preset--color--primary);
+	}
+
+	.aldakin-columnas-linea__caption {
+		font-size: var(--wp--preset--font-size--caption);
+		letter-spacing: var(--wp--custom--letter-spacing--caption);
+		text-transform: uppercase;
+	}
+}
+
+:is(.is-style-section-green, .is-style-section-navy, .is-style-section-blue, .aldakin-oscuro) .wp-block-columns.aldakin-columnas-linea {
+	> .wp-block-column { border-top-color: var(--wp--preset--color--primary-40); }
+	.aldakin-columnas-linea__titulo { color: var(--wp--preset--color--white); }
+}
+
+// ---------- Servicios relacionados (tarjetas sin foto) ----------
+.aldakin-servicios-rel .is-style-card-dark {
+	> .wp-block-group { min-height: 220px; }
+	h3 a { color: inherit; text-decoration: none; }
+}
+
+// ---------- Contacto sobre foto oscura ----------
+.aldakin-contacto--oscuro.wp-block-cover {
+	padding-block: var(--wp--preset--spacing--80);
+	color: var(--wp--preset--color--white);
+
+	.aldakin-contacto__cols { gap: var(--wp--preset--spacing--60); }
+
+	ul.aldakin-pills a {
+		padding: 2px var(--wp--preset--spacing--10);
+		color: var(--wp--preset--color--white);
+		background: rgb(255 255 255 / 15%);
+		font-size: var(--wp--preset--font-size--caption);
+	}
+
+}
+
+.aldakin-form-card.aldakin-form-card--glass {
+	background: rgb(255 255 255 / 12%);
+	border: 1px solid rgb(255 255 255 / 25%);
+	backdrop-filter: blur(12px);
+	color: var(--wp--preset--color--white);
+
+	label,
+	.wpcf7-list-item-label { color: inherit; font-size: var(--wp--preset--font-size--caption); text-transform: uppercase; letter-spacing: var(--wp--custom--letter-spacing--caption); }
+
+	input:not([type="checkbox"]):not([type="submit"]),
+	textarea,
+	select {
+		background: transparent;
+		border: 1px solid rgb(255 255 255 / 70%);
+		border-radius: 8px;
+		color: inherit;
+	}
+
+	a { color: inherit; }
+}
+
+// ---------- ¿Qué es? (cifras en filas) ----------
+.aldakin-cifras-filas {
+	> .wp-block-group {
+		display: grid;
+		grid-template-columns: 200px 1fr;
+		gap: var(--wp--preset--spacing--20);
+		align-items: center;
+		padding-block: var(--wp--preset--spacing--20);
+		border-bottom: 1px solid rgb(255 255 255 / 40%);
+
+		> * { margin: 0; }
+	}
+
+	.aldakin-cifras-filas__num {
+		font-family: var(--wp--preset--font-family--font-display);
+		font-size: var(--wp--preset--font-size--heading-1);
+		line-height: 1;
+		opacity: .7;
+	}
+
+	.aldakin-cifras-filas__label {
+		display: flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--10);
+
+		&::before {
+			content: "";
+			flex: none;
+			width: 16px;
+			height: 16px;
+			background-color: var(--wp--preset--color--primary-40);
+			mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+		}
+	}
+}
+
+// ---------- Trayectoria (rejilla de hitos) ----------
+.aldakin-trayectoria {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--60);
+
+	> .wp-block-group {
+		padding-top: var(--wp--preset--spacing--10);
+		border-top: 2px solid var(--wp--preset--color--primary-30);
+
+		> * { margin: 0; }
+	}
+
+	.aldakin-trayectoria__dato {
+		color: var(--wp--preset--color--primary);
+		font-family: var(--wp--preset--font-family--font-display);
+		font-size: var(--wp--preset--font-size--heading-1);
+		line-height: 1.1;
+	}
+
+	.aldakin-trayectoria__texto {
+		margin-top: var(--wp--preset--spacing--10);
+		color: var(--wp--preset--color--neutral-70);
+		font-size: var(--wp--preset--font-size--small);
+	}
+}
+
+// ---------- Vídeo enmarcado ----------
+.aldakin-video-marco {
+	position: relative;
+	margin-top: var(--wp--preset--spacing--60);
+
+	.wp-block-cover { min-height: 560px; }
+
+	.aldakin-video__nota {
+		position: absolute;
+		z-index: 2; // por encima del filete del marco
+		right: -24px;
+		bottom: -24px;
+		width: 262px;
+		margin: 0;
+		padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) 60px;
+		border-radius: var(--wp--preset--border-radius--1);
+		background: var(--wp--preset--color--primary-80) url("./assets/img/card-plus.svg") right 24px bottom 24px / 35px no-repeat;
+		color: var(--wp--preset--color--white);
+		font-size: var(--wp--preset--font-size--small);
+
+		@media (max-width: 781px) { position: static; width: auto; margin-top: var(--wp--preset--spacing--10); }
+	}
+}
+
+// ---------- Valores ----------
+.aldakin-valores__rejilla {
+	gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--60);
+
+	> .wp-block-group {
+		padding-bottom: var(--wp--preset--spacing--20);
+		border-bottom: 2px solid var(--wp--preset--color--primary);
+
+		> * { margin: 0; }
+		> * + * { margin-top: var(--wp--preset--spacing--10); }
+
+		&::before {
+			content: "";
+			display: block;
+			width: 64px;
+			height: 64px;
+			margin-bottom: var(--wp--preset--spacing--20);
+			background-color: var(--wp--preset--color--primary);
+			mask: url("./assets/img/plus-small.svg") center / contain no-repeat;
+		}
+	}
+
+	h3 { color: var(--wp--preset--color--primary); }
+}
+
+// ---------- Bloque «Cómo trabajamos» (resumen por filas) ----------
+.aldakin-resumen-filas {
+	.aldakin-resumen-filas__label {
+		margin-top: var(--wp--preset--spacing--40);
+		font-size: var(--wp--preset--font-size--caption);
+		letter-spacing: var(--wp--custom--letter-spacing--caption);
+		text-transform: uppercase;
+		opacity: .8;
+	}
+
+	.wp-block-separator { margin-top: var(--wp--preset--spacing--40); }
+	.wp-block-buttons { margin-top: var(--wp--preset--spacing--30); }
+}
+
+// ---------- Imagen + texto sobre fondo oscuro (dónde estamos, cómo llegar) ----------
+.aldakin-oscuro.wp-block-cover {
+	padding-block: var(--wp--preset--spacing--80);
+	color: var(--wp--preset--color--white);
+
+	.aldakin-oscuro__cols {
+		gap: var(--wp--preset--spacing--60);
+		align-items: center;
+	}
+
+	ul.aldakin-pills a {
+		padding: 2px var(--wp--preset--spacing--10);
+		color: var(--wp--preset--color--white);
+		background: rgb(255 255 255 / 15%);
+		font-size: var(--wp--preset--font-size--caption);
+	}
+
+	.wp-block-button.is-style-outline-icon-plus .wp-block-button__link,
+	.wp-block-button.is-style-outline-icon-arrow .wp-block-button__link {
+		color: var(--wp--preset--color--white);
+	}
+}
+
+// Hero oscuro con dos botones: el de contorno en blanco.
+.aldakin-hero--dark .wp-block-button.is-style-outline-icon-plus .wp-block-button__link {
+	color: var(--wp--preset--color--white);
+}
+
+// La portada a sangre ya lleva el padding global: no duplicarlo dentro.
+.wp-block-cover.alignfull > .wp-block-cover__inner-container.has-global-padding {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+// Etiqueta «+» legible en fondos oscuros.
+:is(.aldakin-oscuro, .aldakin-contacto--oscuro, .aldakin-servicios-rel .is-style-card-dark) :is(p, .wp-block-post-terms).is-style-eyebrow {
+	color: var(--wp--preset--color--primary-40);
+}
+
+.aldakin-form-card--glass :is(button[type="submit"], input[type="submit"]) {
+	background-color: var(--wp--preset--color--primary-80);
+	border-color: var(--wp--preset--color--primary-80);
+	color: var(--wp--preset--color--white);
+	width: auto;
+}
+
+ul.is-style-plus-list a,
+ul.is-style-list-asterisco-separador a {
+	color: inherit;
+	text-decoration: none;
+
+	&:hover { color: var(--wp--preset--color--primary); }
+}
+
+// Las preguntas (#rank-math-faq) tienen su estilo único en plugins/_rankmath.scss.
+
+.sumun-flag {
+	background: transparent;
+	color: #b86600;
+	font-weight: 700;
+}
+
+// Listas con asterisco cuyo elemento lleva marcas o enlaces en línea: el «li» flex convertiría
+// cada trozo en una columna (y se saldría en móvil); se pinta como bloque con el asterisco absoluto.
+:is(.is-style-list-asterisco, .is-style-list-asterisco-separador) li:has(> :is(mark, a, em, code, span)):not(:has(> strong:first-child + br)) {
+	display: block;
+	position: relative;
+	padding-left: calc(1rem + 12px);
+
+	&::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+}
+
+// Marcas de contenido pendiente: visibles pero discretas.
+mark.aldakin-flag,
+mark.sumun-flag {
+	padding: 0 .2em;
+	background: rgb(255 200 0 / 28%);
+	color: inherit;
+}
+
+// Etiqueta vacía (p. ej. un bloque sincronizado sin etiqueta): no se muestra.
+p.is-style-badge-outline:empty,
+p.is-style-eyebrow:empty {
+	display: none;
+}
+
+// ---------- Blog: tarjetas de categoría enlazadas ----------
+// Toda la tarjeta es clicable: el enlace del título se estira sobre ella.
+.aldakin-cards--enlace > .is-style-card-dark {
+	position: relative;
+
+	h3 a {
+		color: inherit;
+		text-decoration: none;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+	}
+
+	&:hover h3 a,
+	h3 a:focus-visible { text-decoration: underline; }
+}
+
+// Vídeo de YouTube dentro del marco con esquinas (sustituye a la portada de muestra):
+// sin redondeo ni recorte en la figura, para que se vean los cuadrados de las esquinas.
+.wp-block-embed.is-style-framed {
+	border-radius: 0;
+	overflow: visible;
+	margin: 0;
+
+	.wp-block-embed__wrapper { position: relative; z-index: 0; }
+}

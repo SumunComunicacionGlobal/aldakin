@@ -1,0 +1,109 @@
+// Decoraciones de fondo del diseño (Figma 5139-33468, ficha de proyecto).
+// Solo mixins: no generan CSS hasta que se incluyen.
+
+// ---------- Líneas verticales con «+» ----------
+// Cinco líneas finas (a todo el alto salvo --lv-top/--lv-bottom), centradas y separadas --lv-col (288 px en 1512),
+// con una «+» de 13 px sobre cada una a --lv-cruz-top del borde superior.
+// Líneas en ::before y cruces en ::after (máscara: el color sale de --lv-cruz).
+// El z-index lo pone quien lo usa (hero: sobre la foto; sección: bajo el contenido).
+@mixin lineas-verticales($linea, $cruz, $cruz-top: 44px) {
+	--lv-col: min(19.05vw, 288px);
+	--lv-linea: #{$linea};
+	--lv-cruz: #{$cruz};
+	--lv-cruz-top: #{$cruz-top};
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	// Tramo de las líneas: --lv-top / --lv-bottom recortan arriba y abajo (hero: bajo
+	// la cabecera y hasta la banda de migas). Las «+» se miden desde el borde superior.
+	&::before {
+		top: var(--lv-top, 0);
+		bottom: var(--lv-bottom, 0);
+		$l: linear-gradient(var(--lv-linea), var(--lv-linea));
+		background:
+			$l calc(50% - 2 * var(--lv-col)) 0 / 1px 100% no-repeat,
+			$l calc(50% - var(--lv-col)) 0 / 1px 100% no-repeat,
+			$l 50% 0 / 1px 100% no-repeat,
+			$l calc(50% + var(--lv-col)) 0 / 1px 100% no-repeat,
+			$l calc(50% + 2 * var(--lv-col)) 0 / 1px 100% no-repeat;
+
+		// Tablet: 3 líneas (la central y las dos a un tercio); las exteriores quedan fuera.
+		@media (max-width: 1024px) {
+			--lv-col: 33.333vw;
+		}
+
+		// Móvil: 2 líneas, a un cuarto y tres cuartos del ancho (sin la central).
+		@media (max-width: 781px) {
+			--lv-col: 25vw;
+			background:
+				$l calc(50% - var(--lv-col)) 0 / 1px 100% no-repeat,
+				$l calc(50% + var(--lv-col)) 0 / 1px 100% no-repeat;
+		}
+	}
+
+	&::after {
+		$p: url("./assets/img/plus-small.svg");
+		$masks:
+			$p calc(50% - 2 * var(--lv-col)) var(--lv-cruz-top) / 13px 13px no-repeat,
+			$p calc(50% - var(--lv-col)) var(--lv-cruz-top) / 13px 13px no-repeat,
+			$p 50% var(--lv-cruz-top) / 13px 13px no-repeat,
+			$p calc(50% + var(--lv-col)) var(--lv-cruz-top) / 13px 13px no-repeat,
+			$p calc(50% + 2 * var(--lv-col)) var(--lv-cruz-top) / 13px 13px no-repeat;
+		background-color: var(--lv-cruz);
+		-webkit-mask: $masks;
+		mask: $masks;
+
+		@media (max-width: 1024px) {
+			--lv-col: 33.333vw;
+		}
+
+		@media (max-width: 781px) {
+			--lv-col: 25vw;
+			$m2:
+				$p calc(50% - var(--lv-col)) var(--lv-cruz-top) / 13px 13px no-repeat,
+				$p calc(50% + var(--lv-col)) var(--lv-cruz-top) / 13px 13px no-repeat;
+			-webkit-mask: $m2;
+			mask: $m2;
+		}
+	}
+}
+
+// ---------- Retícula de cruces (el «Vector» de Figma) ----------
+// Una fila de «+» con tramos de línea entre ellas y trazos verticales arriba y abajo.
+// Es una máscara (el color sale de background-color). Cada cruz es una «baldosa» de
+// 144,5 px que se repite con mask-repeat: round, así que siempre cabe un número entero
+// de cruces. Todas las medidas salen del alto (--h). Lo usan el separador «Retícula con
+// cruces» y la decoración «Cruces arriba a la derecha».
+@mixin reticula-cruces($h: 166px) {
+	--h: #{$h};
+	--u: calc(var(--h) / 166);
+	--baldosa: calc(144.5 * var(--u));
+	--brazo: calc(14.5 * var(--u));      // media cruz
+	--grosor: max(1px, calc(1.7 * var(--u)));
+	--hueco-h: calc(42 * var(--u));      // aire entre la cruz y el tramo horizontal
+	--hueco-v: calc(35 * var(--u));      // aire entre la cruz y los trazos verticales
+	--tenue: rgb(0 0 0 / 40%);
+
+	$cruz-h: linear-gradient(to right, transparent calc(50% - var(--brazo)), #000 0 calc(50% + var(--brazo)), transparent 0)
+		0 50% / var(--baldosa) var(--grosor);
+	$cruz-v: linear-gradient(to right, transparent calc(50% - var(--grosor) / 2), #000 0 calc(50% + var(--grosor) / 2), transparent 0)
+		0 50% / var(--baldosa) calc(2 * var(--brazo));
+	$linea-h: linear-gradient(to right, var(--tenue) calc(50% - var(--hueco-h)), transparent 0 calc(50% + var(--hueco-h)), var(--tenue) 0)
+		0 50% / var(--baldosa) max(1px, calc(2 * var(--u)));
+	$linea-v: linear-gradient(to right, transparent calc(50% - var(--u)), var(--tenue) 0 calc(50% + var(--u)), transparent 0);
+	$masks: $cruz-h, $cruz-v, $linea-h,
+		$linea-v 0 0 / var(--baldosa) calc(50% - var(--hueco-v)),
+		$linea-v 0 100% / var(--baldosa) calc(50% - var(--hueco-v));
+
+	height: var(--h);
+	-webkit-mask: $masks;
+	mask: $masks;
+	-webkit-mask-repeat: round no-repeat;
+	mask-repeat: round no-repeat;
+}

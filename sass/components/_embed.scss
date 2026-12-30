@@ -1,0 +1,47 @@
+.wp-block-embed:not(.is-style-framed) {
+    border-radius: var(--wp--preset--border-radius--1);
+    overflow: hidden;
+}
+
+@property --video-overlay-opacity {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 40%;
+}
+
+.wp-block-video {
+    position: relative;
+    display: grid;
+
+    > video {
+        grid-area: 1 / 1;
+        cursor: pointer;
+    }
+
+    &.is-style-framed:has(> video:paused)::before {
+        z-index: 2;
+    }
+
+    &:has(> video:paused)::after {
+        --video-play-size: min(10rem, 40vw);
+        --video-overlay-opacity: 40%;
+
+        content: "";
+        grid-area: 1 / 1;
+        z-index: 1;
+        pointer-events: none;
+        transition: --video-overlay-opacity .3s ease;
+        background:
+            conic-gradient(from 240deg at 100% 50%, var(--wp--preset--color--primary) 0deg 60deg, transparent 60deg) calc(50% + var(--video-play-size) / 48) center / calc(var(--video-play-size) / 4) calc(var(--video-play-size) * 7 / 24) no-repeat,
+            radial-gradient(closest-side, var(--wp--preset--color--white) 98%, transparent 100%) center / var(--video-play-size) var(--video-play-size) no-repeat,
+            linear-gradient(to bottom, color-mix(in srgb, var(--wp--preset--color--secondary-70) var(--video-overlay-opacity), transparent), color-mix(in srgb, var(--wp--preset--color--secondary-100) var(--video-overlay-opacity), transparent));
+    }
+
+    &:hover:has(> video:paused)::after {
+        --video-overlay-opacity: 60%;
+    }
+}
+
+.is-layout-constrained .wp-block-video:not(.is-style-framed):has(> video:paused)::after {
+    border-radius: var(--wp--preset--border-radius--1);
+}

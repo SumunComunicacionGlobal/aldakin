@@ -6,6 +6,11 @@
 		border: 0;
 		padding: 7px var(--wp--preset--spacing--10);
 	}
+
+		.wp-block-search__button {
+			border-radius: var(--wp--preset--border-radius--05);
+		}
+
 }
 
 :where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) {
@@ -15,7 +20,7 @@
 		.wp-block-search__button {
 
 			&.wp-element-button {
-				background-color: var(--wp--preset--color--neutral-white);
+				background-color: var(--wp--preset--color--white);
 				padding: calc(0.5rem + 4px);
 			}
 	
@@ -24,4 +29,39 @@
 			}
 		}
 	}	
+}
+// El botón no hereda el ancho 100% de button[type=submit]: se ajusta a su contenido
+// (cuadrado si solo lleva la lupa) y el campo ocupa el resto.
+.wp-block-search {
+	.wp-block-search__inside-wrapper {
+		display: flex;
+		align-items: stretch;
+	}
+
+	.wp-block-search__input {
+		flex: 1 1 auto;
+		width: auto;
+		min-width: 0;
+	}
+
+	.wp-block-search__button {
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		margin-left: 0;
+	}
+
+	.wp-block-search__button.has-icon {
+		aspect-ratio: 1;
+		color: var(--wp--preset--color--white);
+		padding: var(--wp--preset--spacing--05);
+
+		svg {
+			width: 24px;
+			height: 24px;
+			fill: currentColor;
+		}
+	}
 }

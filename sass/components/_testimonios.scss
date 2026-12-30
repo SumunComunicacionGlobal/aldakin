@@ -19,6 +19,11 @@
 
 }
 
+.sumun-testimonial .wp-block-quote {
+	border-left: 3px solid var(--wp--preset--color--primary);
+	padding-left: 32px;
+}
+
 .testimonio-quote-icon svg {
     width: 3.3rem;
     height: 3rem;
@@ -52,7 +57,7 @@
 
 .testimonio-author {
     font-size: var(--wp--preset--font-size--small);
-    color: var(--wp--preset--color--text-medium);
+    color: var(--wp--preset--color--neutral-60);
 }
 
 .testimonios-modal-bg {

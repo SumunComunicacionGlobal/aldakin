@@ -1,3 +1,149 @@
+@use '../abstracts/decor';
+
 .home #hero {
     position: relative;
+}
+
+.sumun-hero {
+	.wp-block-cover__inner-container {
+		> * + * {
+			margin-block-start: 28px;
+		}
+	}
+
+	.wp-block-heading {
+		max-width: min(1000px, var(--wp--style--global--content-size, 1216px));
+		color: var(--wp--preset--color--neutral-white);
+		margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 1216px)) / 2)) !important;
+		margin-right: auto !important;
+	}
+
+	.sumun-hero__lead {
+		max-width: 680px;
+		color: var(--wp--preset--color--neutral-20);
+		margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 1216px)) / 2)) !important;
+		margin-right: auto !important;
+	}
+
+	&.wp-block-cover {
+		padding-top: var(--sumun-pad-y);
+		padding-bottom: var(--sumun-pad-y);
+	}
+
+	p:empty {
+		display: none;
+	}
+
+	.is-style-sumun-eyebrow {
+		color: var(--wp--preset--color--primary-40);
+	}
+
+	.is-style-outline .wp-block-button__link {
+		color: var(--wp--preset--color--neutral-white);
+		border-color: var(--wp--preset--color--neutral-white);
+		background: transparent;
+	}
+
+	.sumun-flag {
+		color: var(--wp--preset--color--warning, #ffd11c);
+	}
+}
+
+// .aldakin-hero,
+// .aldakin-hero--home {
+// 	// Retícula vertical de 5 líneas con «+» abajo.
+// 	&::before {
+// 		content: "";
+// 		position: absolute;
+// 		inset: 0;
+// 		z-index: 1;
+// 		pointer-events: none;
+// 		--col: calc((min(100%, var(--wp--style--global--wide-size, 1216px)) ) / 4);
+// 		background:
+// 			repeating-linear-gradient(90deg, rgb(255 255 255 / 16%) 0 1px, transparent 1px var(--col))
+// 			center top / calc(min(100%, var(--wp--style--global--wide-size, 1216px)) + 1px) 100% no-repeat;
+// 	}
+
+// 	.wp-block-cover__inner-container {
+// 		z-index: 2;
+// 	}
+
+// }
+
+// ---------- Hero de ficha de proyecto (Figma 5139-33468) ----------
+// Cinco líneas verticales finas a todo el alto, con una «+» verde a 44 px bajo la cabecera
+// (la cabecera va superpuesta: 89 px). Cifras en tres columnas metidas 24 px, entradilla a
+// 724 px y migas sobre una banda translúcida con desenfoque.
+.hero,
+.aldakin-hero, 
+.aldakin-hero--home {
+	@include decor.lineas-verticales(rgb(163 175 186 / 28%), var(--wp--preset--color--primary), calc(89px + 44px));
+
+	// Como en Figma, las líneas nacen bajo la cabecera superpuesta (barra de 88 px + filete)
+	// y, si el hero acaba en la banda de migas (54 px), terminan en su borde superior.
+	--lv-top: 89px;
+
+	&:has(> .wp-block-cover__inner-container > .wp-block-group:last-child > .rank-math-breadcrumb) {
+		--lv-bottom: 54px;
+	}
+
+	// Sobre la foto y el velo (z-index 1 en core) y bajo el contenido.
+	&::before,
+	&::after {
+		z-index: 2;
+	}
+
+	.wp-block-cover__inner-container {
+		z-index: 3 !important;
+	}
+
+	// Cifras: filetes arriba y abajo y separador vertical (is-style-lined-group),
+	// con 48 px entre columnas y todo el bloque metido 24 px a cada lado.
+	.is-style-lined-group {
+		--lined-gap: 48px !important;
+		column-gap: 48px;
+		padding-inline: var(--wp--preset--spacing--20);
+
+		// Sin separador vertical delante de la primera cifra (queda dentro del margen de 24 px).
+		> .wp-block-group:first-child::before { display: none; }
+	}
+
+	// Cifras vacías (fichas sin métricas): fuera la casilla, y el bloque entero si no hay ninguna.
+	.aldakin-trazos > .wp-block-group:has(> p.has-display-font-size:empty) { display: none; }
+	.aldakin-trazos:not(:has(p.has-display-font-size:not(:empty))) { display: none; }
+
+	// Migas: banda #131f2a al 50 % (color en el bloque) con desenfoque del fondo.
+	.wp-block-group:has(> .rank-math-breadcrumb) {
+		-webkit-backdrop-filter: blur(4px);
+		backdrop-filter: blur(4px);
+	}
+
+	// En móvil la cabecera y las etiquetas ocupan esa franja: solo las líneas.
+	@media (max-width: 781px) {
+		&::after { display: none; }
+
+		.is-style-lined-group {
+			padding-inline: 0;
+		}
+	}
+}
+
+// ---------- Hero sincronizado (bloque «Hero») ----------
+// Un botón sin texto no se pinta; si no queda ninguno, se oculta también el contenedor
+// (y su margen superior). Por si un botón llega vacío, se oculta igualmente.
+.wp-block-cover.hero {
+	.wp-block-buttons:not(:has(> .wp-block-button)) {
+		display: none;
+	}
+
+	.wp-block-button:has(> .wp-block-button__link:empty) {
+		display: none;
+	}
+
+	// La banda de migas (bloque «Breadcrumb con fondo») va de borde a borde aunque el
+	// contenido del hero respete el relleno global de la web.
+	> .wp-block-cover__inner-container > .alignfull {
+		margin-left: calc(var(--wp--style--root--padding-left) * -1) !important;
+		margin-right: calc(var(--wp--style--root--padding-right) * -1) !important;
+	}
 }

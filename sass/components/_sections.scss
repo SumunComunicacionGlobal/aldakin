@@ -1,0 +1,361 @@
+@use '../abstracts/decor';
+
+// Estilos propios de Aldakin que sustituyen a los de Sumun Copydoc.
+// Los colores de fondo/texto de cada variación están en theme.json;
+// aquí va solo lo que theme.json no puede expresar.
+
+// ---------- Secciones (core/group) ----------
+// Padding vertical del diseño (96 px desktop). :where() para que el padding
+// puesto en el bloque desde el editor gane siempre.
+:where(.wp-block-group.is-style-section-light,
+	.wp-block-group.is-style-section-white,
+	.wp-block-group.is-style-section-white-lines,
+	.wp-block-group.is-style-section-white-crosses,
+	.wp-block-group.is-style-section-green,
+	.wp-block-group.is-style-section-navy, .wp-block-group.is-style-section-blue) {
+	padding-top: var(--wp--preset--spacing--80);
+	padding-bottom: var(--wp--preset--spacing--80);
+}
+
+// En secciones oscuras: enlaces, contornos y separadores en blanco.
+// .aldakin-solucion (verde con textura de la ficha de proyecto) cuenta como oscura.
+.is-style-section-green,
+.is-style-section-navy , .is-style-section-blue,
+.aldakin-solucion {
+	a:where(:not(.wp-element-button)) {
+		color: inherit;
+	}
+
+	.wp-block-button.is-style-outline .wp-block-button__link,
+	.wp-block-button.is-style-outline-icon-plus .wp-block-button__link {
+		color: var(--wp--preset--color--white);
+		border-color: var(--wp--preset--color--white);
+		background: transparent;
+	}
+
+	ul.is-style-separator-list li {
+		border-color: rgb(255 255 255 / 40%);
+	}
+
+	.is-style-chip {
+		color: var(--wp--preset--color--white);
+	}
+}
+
+// ---------- Secciones decoradas (Figma 5139-33468, ficha de proyecto) ----------
+// «Sección blanca con líneas»: cinco líneas verticales gris claro con una «+» verde a 44 px
+// del borde superior (las mismas del hero de proyecto). Fondo y texto en theme.json.
+.wp-block-group.is-style-section-white-lines {
+	@include decor.lineas-verticales(var(--wp--preset--color--neutral-20), var(--wp--preset--color--primary-50));
+	position: relative;
+	isolation: isolate;
+
+	&::before,
+	&::after {
+		z-index: -1;
+	}
+}
+
+// «Sección blanca con cruces de fondo»: retícula de «+» verdes cada 322 × 167 px, con
+// «+» grises en medio y tramos de línea gris claro entre ellas que se cortan antes de cada cruz.
+// Es una baldosa SVG que se repite; centrada para que caiga igual a cualquier ancho.
+.wp-block-group.is-style-section-white-crosses {
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='322' height='167' shape-rendering='crispEdges'%3E%3Crect x='63' y='83' width='34' height='1' fill='%23509f74'/%3E%3Crect x='80' y='66' width='1' height='34' fill='%23509f74'/%3E%3Crect x='224' y='83' width='34' height='1' fill='%23dbdddf'/%3E%3Crect x='241' y='66' width='1' height='34' fill='%23dbdddf'/%3E%3Crect x='127' y='83' width='68' height='1' fill='%23dbdddf'/%3E%3Crect x='0' y='83' width='34' height='1' fill='%23dbdddf'/%3E%3Crect x='288' y='83' width='34' height='1' fill='%23dbdddf'/%3E%3Crect x='80' y='0' width='1' height='48' fill='%23dbdddf'/%3E%3Crect x='80' y='119' width='1' height='48' fill='%23dbdddf'/%3E%3Crect x='241' y='0' width='1' height='48' fill='%23dbdddf'/%3E%3Crect x='241' y='119' width='1' height='48' fill='%23dbdddf'/%3E%3C/svg%3E") calc(50% + 161px) 0 / 322px 167px repeat;
+	}
+}
+
+// «Cruces arriba a la derecha» (clase aldakin-cruces-esquina en un grupo de sección):
+// la retícula de cruces de 613 × 166 px alineada con el borde derecho del contenido y a la
+// altura del título. Verde sobre fondos oscuros; blanco tenue sobre la sección verde.
+.aldakin-cruces-esquina {
+	position: relative;
+
+	&::after {
+		@include decor.reticula-cruces;
+		content: "";
+		position: absolute;
+		top: calc(var(--wp--preset--spacing--80) - 20px);
+		right: calc(var(--wp--style--root--padding-right, 0px) + max(0px, (100% - var(--wp--style--root--padding-left, 0px) - var(--wp--style--root--padding-right, 0px) - var(--wp--style--global--content-size, 1352px)) / 2));
+		width: 613px;
+		max-width: 45%;
+		background: var(--aldakin-esquina-color, var(--wp--preset--color--primary));
+		pointer-events: none;
+	}
+
+	&:is(.aldakin-solucion, .is-style-section-green) {
+		--aldakin-esquina-color: rgb(255 255 255 / 22%);
+	}
+
+	@media (max-width: 781px) {
+		&::after { display: none; }
+	}
+}
+
+// ---------- Tarjeta (core/group) ----------
+.wp-block-group.is-style-card {
+	border-radius: var(--wp--preset--border-radius--1);
+	overflow: hidden;
+
+	// Imagen arriba a sangre, contenido con padding 16/32/32.
+	> .wp-block-image:first-child,
+	> .wp-block-post-featured-image:first-child {
+		margin: 0;
+
+		img {
+			width: 100%;
+			height: 209px;
+			object-fit: cover;
+			border-radius: 0;
+		}
+	}
+
+	&:not(:has(> .wp-block-image:first-child, > .wp-block-post-featured-image:first-child)) {
+		padding: var(--wp--preset--spacing--30);
+	}
+
+	> :where(:not(.wp-block-image, .wp-block-post-featured-image)) {
+		margin-left: var(--wp--preset--spacing--30);
+		margin-right: var(--wp--preset--spacing--30);
+	}
+
+	&:has(> .wp-block-image:first-child, > .wp-block-post-featured-image:first-child) > :last-child {
+		margin-bottom: var(--wp--preset--spacing--30);
+	}
+
+	&:has(> .wp-block-image:first-child, > .wp-block-post-featured-image:first-child) > :nth-child(2) {
+		margin-top: var(--wp--preset--spacing--10);
+	}
+}
+
+// ---------- Párrafos ----------
+// Chip: píldora pequeña con contorno (filtros, especialidades).
+p.is-style-chip {
+	display: inline-block;
+	width: fit-content;
+	padding: var(--wp--preset--spacing--025) var(--wp--preset--spacing--10);
+	border: 1px solid currentColor;
+	border-radius: var(--wp--preset--border-radius--rounded);
+	font-size: var(--wp--preset--font-size--caption);
+	letter-spacing: var(--wp--custom--letter-spacing--caption);
+	text-transform: uppercase;
+	line-height: 1.5;
+	color: var(--wp--preset--color--primary-80);
+}
+
+// Etiqueta: fondo primario, texto blanco y punto delante.
+p.is-style-tag,
+:is(p, .wp-block-post-terms).is-style-badge-outline {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--05);
+	width: fit-content;
+	// Alto mínimo (no fijo) para que los textos largos que saltan de línea no se pisen.
+	min-height: 24px;
+	padding: 3px var(--wp--preset--spacing--05);
+	border: 1px solid currentColor;
+	border-radius: var(--wp--preset--border-radius--rounded);
+	font-size: var(--wp--preset--font-size--caption);
+	letter-spacing: var(--wp--custom--letter-spacing--caption);
+	text-transform: uppercase;
+	line-height: 1.3;
+	color: var(--wp--preset--color--primary-80);
+
+	&::before {
+		content: "";
+		flex-shrink: 0;
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background-color: currentColor;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+p.is-style-tag {
+	background-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+}
+
+// Enlace con flecha: pequeño, tracking 3px, flecha a la derecha.
+p.is-style-link-arrow {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.15;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		color: inherit;
+		text-decoration: none;
+
+		&::after {
+			content: "";
+			width: 24px;
+			height: 24px;
+			flex: none;
+			background-color: currentColor;
+			mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+			transition: transform .2s ease-in-out;
+		}
+
+		&:hover::after {
+			transform: translateX(4px);
+		}
+	}
+}
+
+// ---------- Listas ----------
+// Lista con «+» verde y línea inferior (Datos clave).
+ul.is-style-plus-list {
+	list-style: none;
+	padding: 0;
+
+	// El texto fluye en línea (enlaces y marcas incluidos); el «+» va posicionado a la izquierda.
+	li {
+		position: relative;
+		padding: var(--wp--preset--spacing--20) 0 var(--wp--preset--spacing--20) calc(21px + var(--wp--preset--spacing--10));
+		border-bottom: 1px solid currentColor;
+		font-size: var(--wp--preset--font-size--big);
+		line-height: 1.2;
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: calc(var(--wp--preset--spacing--20) + .1em);
+			width: 21px;
+			height: 21px;
+			background: url("./assets/img/marker-plus.svg") center / contain no-repeat;
+		}
+	}
+}
+
+// Enlaces en línea (y anclas): fila de enlaces que salta de línea.
+ul.is-style-inline-links,
+ul.is-style-chain-list {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--05) var(--wp--preset--spacing--30);
+}
+
+ul.is-style-inline-links a {
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+// Cadena: pasos unidos por «→».
+ul.is-style-chain-list li + li::before {
+	content: "→";
+	margin-right: var(--wp--preset--spacing--30);
+	color: var(--wp--preset--color--primary);
+}
+
+// ---------- Tabla: ficha técnica ----------
+.wp-block-table.is-style-specs {
+	table {
+		min-width: 0;
+		width: 100%;
+		border-collapse: collapse;
+		border-radius: 0;
+	}
+
+	th,
+	td {
+		border: 0;
+		border-bottom: 1px solid var(--wp--preset--color--neutral-20);
+		padding: var(--wp--preset--spacing--10) 0;
+		text-align: left;
+		vertical-align: top;
+	}
+
+	th {
+		width: 30%;
+		font-weight: 500;
+		color: var(--wp--preset--color--neutral-60);
+	}
+}
+.sumun-section {
+	padding-top: var(--sumun-pad-y) !important;
+	padding-bottom: var(--sumun-pad-y) !important;
+	padding-left: var(--wp--style--root--padding-left, 1rem);
+	padding-right: var(--wp--style--root--padding-right, 1rem);
+	margin-block: 0 !important;
+
+	> * + * {
+		margin-block-start: 24px;
+	}
+
+	> .wp-block-heading {
+		max-width: 760px;
+		margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 1216px)) / 2)) !important;
+		margin-right: auto !important;
+	}
+
+	p:empty {
+		display: none;
+	}
+
+	.wp-block-image img {
+		width: 100%;
+		height: auto;
+		// aspect-ratio: 16 / 10;
+		object-fit: cover;
+		display: block;
+	}
+}
+
+.is-style-sumun-eyebrow {
+	font-size: var(--wp--preset--font-size--caption);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	margin-block-end: var(--wp--preset--spacing--40);
+}
+
+.is-style-section-dark,
+.is-style-section-primary {
+	.is-style-sumun-eyebrow {
+		color: var(--wp--preset--color--primary-40);
+	}
+
+	.is-style-outline .wp-block-button__link {
+		color: var(--wp--preset--color--neutral-white);
+		border-color: var(--wp--preset--color--neutral-white);
+		background: transparent;
+	}
+
+	.sumun-flag {
+		color: var(--wp--preset--color--warning, #ffd11c);
+	}
+}
+
+.sumun-split {
+	gap: 64px !important;
+
+	@media (max-width: 781px) {
+		gap: 32px !important;
+	}
+}
+
+@media (max-width: 781px) {
+	.sumun-feature {
+		gap: 32px !important;
+	}
+}
