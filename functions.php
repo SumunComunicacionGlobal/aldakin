@@ -83,6 +83,7 @@ require get_template_directory() . '/inc/smn_lined-group.php';
 require get_template_directory() . '/inc/smn_draft-cards.php';
 require get_template_directory() . '/inc/smn_proyectos-idi.php';
 require get_template_directory() . '/inc/smn_t3-consultas.php';
+require get_template_directory() . '/inc/smn_megamenu.php';
 
 /**
  * Categoría de patrones.

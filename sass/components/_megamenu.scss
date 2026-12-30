@@ -1,0 +1,443 @@
+// ---------- Megamenús (inc/smn_megamenu.php) ----------
+// Un ítem de la navegación con la clase «aldakin-mega-{nombre}» pinta, en lugar de su submenú,
+// el patrón sincronizado «megamenu-{nombre}». Estructura del patrón:
+// .aldakin-mega > .aldakin-mega__col (título, «Ver todo», lista de páginas) … + .aldakin-mega__card (tarjeta verde).
+
+// --- Contenido del panel (común) ---
+.aldakin-mega {
+	letter-spacing: normal;
+	text-transform: none;
+	font-size: var(--wp--preset--font-size--body);
+
+	.aldakin-mega__title {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--heading-6);
+		font-weight: 600;
+		line-height: 1.3;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--wp--preset--color--primary);
+			}
+		}
+	}
+
+	.aldakin-mega__all {
+		margin: var(--wp--preset--spacing--10) 0 0;
+		font-weight: 600;
+		line-height: 1.3;
+
+		a {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+		}
+	}
+
+	// Lista de páginas hijas (bloque «Lista de páginas»): en columna, sin viñetas.
+	ul.wp-block-page-list {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: var(--wp--preset--spacing--10) !important;
+		margin: var(--wp--preset--spacing--20) 0 0 !important;
+		padding: 0 !important;
+		list-style: none;
+		background: none !important;
+
+		li {
+			margin: 0;
+			padding: 0;
+		}
+
+		a {
+			display: block;
+			padding: 0 !important;
+			color: inherit;
+			font-size: var(--wp--preset--font-size--small);
+			line-height: 1.35;
+			text-decoration: none;
+			white-space: normal;
+
+			&:hover,
+			&:focus-visible {
+				text-decoration: underline;
+			}
+		}
+	}
+
+	.aldakin-mega__card {
+		margin: 0;
+
+		.wp-block-buttons {
+			margin-top: var(--wp--preset--spacing--20);
+		}
+
+		// Botón de contorno blanco sobre el verde (más específico que el estilo «Contorno con flecha»).
+		.wp-block-button .wp-block-button__link {
+			color: var(--wp--preset--color--white);
+			border-color: var(--wp--preset--color--white);
+			padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--10);
+			font-size: var(--wp--preset--font-size--small);
+			letter-spacing: normal;
+			white-space: nowrap;
+
+			// Como los botones de contorno en las secciones verdes.
+			&:hover,
+			&:focus-visible {
+				background-color: rgb(255 255 255 / 15%);
+				color: var(--wp--preset--color--white);
+			}
+		}
+
+		a {
+			color: var(--wp--preset--color--white);
+		}
+
+		p.is-style-link-arrow {
+			margin-top: var(--wp--preset--spacing--20);
+			font-weight: 600;
+		}
+	}
+
+	.aldakin-mega__card-title {
+		margin-top: var(--wp--preset--spacing--10);
+		font-weight: 400;
+		line-height: 1.2;
+	}
+}
+
+// --- Escritorio: panel blanco a todo el ancho, justo bajo la cabecera ---
+$mega-closed: ".site-header__menu .wp-block-navigation__responsive-container:not(.is-menu-open)";
+
+@media (min-width: 600px) {
+	#{$mega-closed} li.has-megamenu {
+		// Puente invisible entre el ítem y el panel, para no cerrarlo al bajar el ratón.
+		&::after {
+			content: "";
+			position: absolute;
+			left: -12px;
+			right: -12px;
+			top: 100%;
+			height: 40px;
+		}
+
+		> .aldakin-mega__container {
+			position: fixed !important;
+			top: calc(var(--wp-admin--admin-bar--height, 0px) + 89px) !important;
+			left: 0 !important;
+			right: 0 !important;
+			width: auto !important;
+			min-width: 0 !important;
+			max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 89px);
+			margin: 0 !important;
+			padding: 0 !important;
+			overflow-y: auto !important;
+			border-radius: 0 !important;
+			border-top: 1px solid var(--wp--preset--color--neutral-20) !important;
+			box-shadow: var(--wp--custom--box-shadow--1);
+
+			&::before {
+				display: none;
+			}
+		}
+
+		// Tras pulsar un enlace del panel: cerrado hasta que el ratón sale del ítem.
+		&.is-mega-closed > .aldakin-mega__container {
+			visibility: hidden !important;
+			opacity: 0 !important;
+		}
+	}
+
+	#{$mega-closed} .aldakin-mega__panel {
+		display: block;
+		width: 100%;
+		padding: var(--wp--preset--spacing--40) var(--wp--custom--layout--padding) var(--wp--preset--spacing--50);
+	}
+
+	#{$mega-closed} .aldakin-mega {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(290px, 1.5fr);
+		gap: var(--wp--preset--spacing--30);
+		max-width: var(--wp--style--global--wide-size);
+		margin: 0 auto;
+		color: var(--wp--preset--color--foreground);
+
+		> * {
+			margin: 0;
+		}
+
+		// El filete superior de cada columna (color de su división) es el borde del bloque en el patrón.
+		.aldakin-mega__col {
+			padding-top: var(--wp--preset--spacing--20);
+		}
+
+		.aldakin-mega__all {
+			color: var(--wp--preset--color--primary);
+		}
+
+		ul.wp-block-page-list a {
+			color: var(--wp--preset--color--neutral-70, inherit);
+
+			&:hover,
+			&:focus-visible {
+				color: var(--wp--preset--color--primary);
+			}
+		}
+
+		.aldakin-mega__card {
+			padding: var(--wp--preset--spacing--30);
+		}
+	}
+}
+
+// --- Superposición del menú (móvil y tablet) ---
+// Cada división: barra vertical de su color a la izquierda (el mismo color que el filete superior
+// del patrón; assets/js/megamenu.js lo copia a --division), título enlazado y lista de servicios.
+// Sin «Ver todo …» (el título ya lleva al hub) y sin la tarjeta verde.
+$mega-ov: ".wp-block-navigation__responsive-container.is-menu-open";
+
+#{$mega-ov} li.has-megamenu > .aldakin-mega__container {
+	padding-left: 0 !important;
+}
+
+#{$mega-ov} .aldakin-mega__panel {
+	display: block;
+	width: 100%;
+
+	.aldakin-mega {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--10);
+		color: inherit;
+
+		> * {
+			margin-block: 0;
+		}
+	}
+
+	.aldakin-mega__card,
+	.aldakin-mega__all {
+		display: none;
+	}
+
+	.aldakin-mega__col {
+		padding: 0 0 0 13px;
+		border-top: 0 !important;
+		border-left: 3px solid var(--division, currentColor);
+	}
+
+	.aldakin-mega__title {
+		font-size: var(--wp--preset--font-size--body);
+		font-weight: 600;
+		line-height: 1.4;
+
+		a {
+			color: var(--wp--preset--color--white);
+			text-decoration: none;
+		}
+	}
+
+	ul.wp-block-page-list {
+		gap: var(--wp--preset--spacing--025) !important;
+		margin-top: var(--wp--preset--spacing--025) !important;
+		padding-left: 0 !important;
+
+		a {
+			color: rgb(255 255 255 / 70%);
+			font-size: var(--wp--preset--font-size--small);
+			line-height: 1.45;
+		}
+	}
+}
+
+// Separadores: línea fina bajo cada ítem de primer nivel de la superposición (salvo «Hablemos»).
+#{$mega-ov} .wp-block-navigation__container > li:not(.site-header__hablemos) {
+	padding-bottom: var(--wp--preset--spacing--20);
+	border-bottom: 1px solid rgb(255 255 255 / 20%);
+}
+
+// ---------- Megamenú de Recursos (patrón «megamenu-recursos») ----------
+// Panel oscuro (.aldakin-mega--dark): categorías del blog (bloque «Consulta de términos»,
+// nombre y descripción editables en Entradas › Categorías) y la última entrada (Query Loop de 1).
+
+// Categorías: nombre enlazado con flecha y descripción corta debajo.
+.aldakin-mega--recursos {
+	.aldakin-mega__cats .is-style-eyebrow {
+		margin: 0 0 var(--wp--preset--spacing--10);
+	}
+
+	.wp-block-term-template {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--20);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		> li {
+			margin: 0;
+		}
+	}
+
+	.aldakin-mega__term {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--big);
+		font-weight: 600;
+		line-height: 1.3;
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--wp--preset--spacing--05);
+			color: inherit;
+			text-decoration: none;
+
+			&::after {
+				content: "";
+				width: 20px;
+				height: 20px;
+				flex: none;
+				background-color: currentColor;
+				mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+				transition: transform .2s ease-in-out;
+			}
+
+			&:hover::after,
+			&:focus-visible::after {
+				transform: translateX(4px);
+			}
+		}
+	}
+
+	.aldakin-mega__term-desc {
+		margin: var(--wp--preset--spacing--025) 0 0;
+		font-size: var(--wp--preset--font-size--small);
+		line-height: 1.45;
+		opacity: .75;
+		// Las descripciones largas se cortan a dos líneas.
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+
+		p { margin: 0; }
+	}
+
+	// Lo último: tarjeta sin imagen.
+	.aldakin-mega__latest {
+		.wp-block-post-template {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+	}
+
+	// (.wp-block-group delante: gana a la esquina redondeada de los grupos con fondo).
+	.wp-block-group.aldakin-mega__latest-card {
+		padding: var(--wp--preset--spacing--20);
+		border-radius: 0;
+
+		> * {
+			margin-block: 0;
+		}
+
+		> * + * {
+			margin-top: var(--wp--preset--spacing--10);
+		}
+
+		.wp-block-post-title {
+			line-height: 1.25;
+
+			a {
+				color: inherit;
+				text-decoration: none !important;
+
+				&:hover { text-decoration: underline !important; }
+			}
+		}
+
+		.wp-block-post-excerpt {
+			font-size: var(--wp--preset--font-size--small);
+			opacity: .8;
+
+			p { margin: 0; }
+		}
+
+		.wp-block-post-terms a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+
+	.aldakin-mega__read {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--05);
+		color: var(--wp--preset--color--primary-40);
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 600;
+		text-decoration: none;
+
+		&::after {
+			content: "";
+			width: 20px;
+			height: 20px;
+			background-color: currentColor;
+			mask: url("./assets/icons-collection/arrow-right.svg") center / contain no-repeat;
+		}
+	}
+}
+
+@media (min-width: 600px) {
+	// Panel oscuro, en el tono de la cabecera, con una línea fina arriba.
+	#{$mega-closed} li.has-megamenu > .aldakin-mega__container:has(.aldakin-mega--dark) {
+		color: var(--wp--preset--color--white);
+		background-color: var(--wp--preset--color--secondary-100) !important;
+		border-top-color: rgb(255 255 255 / 25%) !important;
+	}
+
+	#{$mega-closed} .aldakin-mega.aldakin-mega--dark {
+		color: var(--wp--preset--color--white);
+	}
+
+	// Escritorio: la tarjeta de lo último a la izquierda y las categorías a la derecha
+	// (en el patrón van al revés, que es el orden que se usa en la superposición).
+	#{$mega-closed} .aldakin-mega.aldakin-mega--recursos {
+		max-width: var(--wp--custom--layout--content);
+		grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+		gap: var(--wp--preset--spacing--60);
+		align-items: start;
+
+		> .aldakin-mega__latest { order: -1; }
+	}
+}
+
+// Superposición: solo las categorías (nombre y descripción), sin la tarjeta de lo último.
+#{$mega-ov} .aldakin-mega--recursos {
+	// El chip/eyebrow «Recursos» repite el nombre del ítem recién abierto.
+	.aldakin-mega__cats .is-style-eyebrow,
+	.aldakin-mega__cats > p:first-child,
+	.aldakin-mega__latest {
+		display: none;
+	}
+
+	.wp-block-term-template {
+		gap: var(--wp--preset--spacing--10);
+	}
+
+	.aldakin-mega__term {
+		font-size: var(--wp--preset--font-size--body);
+
+		a { color: var(--wp--preset--color--white); }
+	}
+
+	.aldakin-mega__term-desc {
+		color: rgb(255 255 255 / 70%);
+		opacity: 1;
+	}
+}

@@ -171,7 +171,6 @@ body:is(.page-template-default, .search, .error404, .author) .wp-site-blocks > .
 		color: var(--wp--preset--color--foreground);
 		background-color: var(--wp--preset--color--white) !important;
 		border: 0 !important;
-		border-radius: var(--wp--preset--border-radius--05);
 		box-shadow: var(--wp--custom--box-shadow--1);
 		padding: var(--wp--preset--spacing--05) 0;
 		letter-spacing: normal;
@@ -179,6 +178,10 @@ body:is(.page-template-default, .search, .error404, .author) .wp-site-blocks > .
 		.wp-block-navigation-item__content {
 			padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--20) !important;
 			white-space: nowrap;
+
+			&:hover {
+				background-color: var(--wp--preset--color--neutral-10);
+			}
 		}
 
 		// Ítems que abren un segundo nivel: el chevron «›» separado 16px del borde del panel.
